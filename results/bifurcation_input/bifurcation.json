@@ -1,0 +1,729 @@
+{
+  "parameter": "p_e",
+  "points": [
+    {
+      "param": 0.0,
+      "state": [
+        0.0,
+        0.0
+      ],
+      "max_real": -0.5038685746215648,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 0.0
+    },
+    {
+      "param": 0.2,
+      "state": [
+        0.0018930002236985652,
+        0.00003553374073411707
+      ],
+      "max_real": -0.505164265410291,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 2.984388796014927e-11
+    },
+    {
+      "param": 0.4,
+      "state": [
+        0.00458247819124332,
+        0.00008957916789657563
+      ],
+      "max_real": -0.507758647745413,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 3.517856510320743e-10
+    },
+    {
+      "param": 0.6,
+      "state": [
+        0.008582843140840476,
+        0.0001783805189924982
+      ],
+      "max_real": -0.5148184953541709,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 1.1305868821012832e-16
+    },
+    {
+      "param": 0.8,
+      "state": [
+        0.015085668156837248,
+        0.00034718313798243677
+      ],
+      "max_real": -0.5505257537395203,
+      "stable": true,
+      "kind": "stable_focus",
+      "critical_im": 0.04730824115933629,
+      "residual": 1.5054212633361722e-13
+    },
+    {
+      "param": 1.0,
+      "state": [
+        0.028686777876463686,
+        0.0008246014445802159
+      ],
+      "max_real": -0.42574839708543416,
+      "stable": true,
+      "kind": "stable_focus",
+      "critical_im": 0.06907215983257883,
+      "residual": 1.5189301444861498e-15
+    },
+    {
+      "param": 1.6,
+      "state": [
+        0.23071899678051438,
+        0.16029886143790237
+      ],
+      "max_real": 0.5544574700229207,
+      "stable": false,
+      "kind": "unstable_focus",
+      "critical_im": 1.6103748105720341,
+      "residual": 2.435703881379405e-13
+    },
+    {
+      "param": 1.8,
+      "state": [
+        0.24457597346831608,
+        0.18838312892543022
+      ],
+      "max_real": 0.5477423341649288,
+      "stable": false,
+      "kind": "unstable_focus",
+      "critical_im": 1.7612880118273546,
+      "residual": 9.6435613261741e-12
+    },
+    {
+      "param": 2.0,
+      "state": [
+        0.2576658993407901,
+        0.21584170332569344
+      ],
+      "max_real": 0.5349733177944275,
+      "stable": false,
+      "kind": "unstable_focus",
+      "critical_im": 1.8743989668604608,
+      "residual": 4.778733997917487e-13
+    },
+    {
+      "param": 2.2,
+      "state": [
+        0.27036374927195006,
+        0.24294806487281567
+      ],
+      "max_real": 0.5172149554832112,
+      "stable": false,
+      "kind": "unstable_focus",
+      "critical_im": 1.953585262011641,
+      "residual": 1.1343998912172465e-13
+    },
+    {
+      "param": 2.4,
+      "state": [
+        0.28294586620108225,
+        0.26989750183957056
+      ],
+      "max_real": 0.49481256847174315,
+      "stable": false,
+      "kind": "unstable_focus",
+      "critical_im": 1.9996630395467025,
+      "residual": 2.851101580090577e-14
+    },
+    {
+      "param": 2.6,
+      "state": [
+        0.29566188431829726,
+        0.296858235364273
+      ],
+      "max_real": 0.46753384554683297,
+      "stable": false,
+      "kind": "unstable_focus",
+      "critical_im": 2.011149099057638,
+      "residual": 5.681966987210689e-15
+    },
+    {
+      "param": 2.8,
+      "state": [
+        0.3087884652532134,
+        0.3240063669453729
+      ],
+      "max_real": 0.43445782560071344,
+      "stable": false,
+      "kind": "unstable_focus",
+      "critical_im": 1.9841646318213204,
+      "residual": 2.477568400875662e-13
+    },
+    {
+      "param": 3.0,
+      "state": [
+        0.3226989604098935,
+        0.35156610663801996
+      ],
+      "max_real": 0.3935334229095685,
+      "stable": false,
+      "kind": "unstable_focus",
+      "critical_im": 1.9115014508028096,
+      "residual": 1.0387385263925053e-11
+    },
+    {
+      "param": 3.2,
+      "state": [
+        0.3380046862596602,
+        0.37988405655336793
+      ],
+      "max_real": 0.34034550349083237,
+      "stable": false,
+      "kind": "unstable_focus",
+      "critical_im": 1.780080300375192,
+      "residual": 3.1158245581535265e-10
+    },
+    {
+      "param": 3.4,
+      "state": [
+        0.3559586826592622,
+        0.40962530263486724
+      ],
+      "max_real": 0.26411969760735377,
+      "stable": false,
+      "kind": "unstable_focus",
+      "critical_im": 1.5636897427110037,
+      "residual": 6.4796043696850615e-16
+    },
+    {
+      "param": 3.6,
+      "state": [
+        0.3802454058819323,
+        0.44254352635584276
+      ],
+      "max_real": 0.12827124487243088,
+      "stable": false,
+      "kind": "unstable_focus",
+      "critical_im": 1.1948280760292285,
+      "residual": 1.4045452025530581e-11
+    },
+    {
+      "param": 3.8,
+      "state": [
+        0.43344437967922744,
+        0.4836084090002977
+      ],
+      "max_real": -0.37050303587199024,
+      "stable": true,
+      "kind": "stable_focus",
+      "critical_im": 0.48829864289061686,
+      "residual": 2.1089275762501986e-10
+    },
+    {
+      "param": 4.0,
+      "state": [
+        0.4674948539563839,
+        0.4935154238559428
+      ],
+      "max_real": -0.8806376723156756,
+      "stable": true,
+      "kind": "stable_focus",
+      "critical_im": 0.3712218548549524,
+      "residual": 7.020150532207133e-14
+    },
+    {
+      "param": 4.2,
+      "state": [
+        0.4785874219684768,
+        0.49524438335203985
+      ],
+      "max_real": -1.0840009736934273,
+      "stable": true,
+      "kind": "stable_focus",
+      "critical_im": 0.2713289474811304,
+      "residual": 5.37179319542695e-13
+    },
+    {
+      "param": 4.4,
+      "state": [
+        0.48468158832487573,
+        0.49599046105067757
+      ],
+      "max_real": -1.204073918452126,
+      "stable": true,
+      "kind": "stable_focus",
+      "critical_im": 0.10454891541910853,
+      "residual": 2.482534153247273e-16
+    },
+    {
+      "param": 4.6,
+      "state": [
+        0.4885649433851558,
+        0.49640322034208406
+      ],
+      "max_real": -1.0774827517693306,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 6.206335383118183e-17
+    },
+    {
+      "param": 4.8,
+      "state": [
+        0.49121511358153463,
+        0.4966598876690754
+      ],
+      "max_real": -1.0462758963251089,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 1.6284651215987265e-10
+    },
+    {
+      "param": 5.0,
+      "state": [
+        0.49309511468398615,
+        0.4968305570259178
+      ],
+      "max_real": -1.0325977921318992,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 1.813790197960676e-11
+    },
+    {
+      "param": 5.2,
+      "state": [
+        0.49446152399608795,
+        0.4969489695048443
+      ],
+      "max_real": -1.0250973521438533,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 2.4252982222898057e-12
+    },
+    {
+      "param": 5.4,
+      "state": [
+        0.4954708516708632,
+        0.4970335084884016
+      ],
+      "max_real": -1.0205052534051315,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 3.460882790676863e-13
+    },
+    {
+      "param": 5.6,
+      "state": [
+        0.49622484200045186,
+        0.4970950827635597
+      ],
+      "max_real": -1.0174996879734726,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 6.076250841984861e-14
+    },
+    {
+      "param": 5.8,
+      "state": [
+        0.4967926300529069,
+        0.49714057882763624
+      ],
+      "max_real": -1.015443464827475,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 1.743123071817226e-14
+    },
+    {
+      "param": 6.0,
+      "state": [
+        0.49722270731406626,
+        0.49717454956475693
+      ],
+      "max_real": -1.0139926221339663,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 5.8577417373234155e-15
+    },
+    {
+      "param": 6.2,
+      "state": [
+        0.4975498845620684,
+        0.49720011259196534
+      ],
+      "max_real": -1.0129459609556033,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 1.9991722838696e-15
+    },
+    {
+      "param": 6.4,
+      "state": [
+        0.4977995857150381,
+        0.49721946101931314
+      ],
+      "max_real": -1.012178498753732,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 6.131407058289218e-16
+    },
+    {
+      "param": 6.6,
+      "state": [
+        0.4979906202893355,
+        0.4972341700093394
+      ],
+      "max_real": -1.01160891315202,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 6.206335383118183e-17
+    },
+    {
+      "param": 6.8,
+      "state": [
+        0.49813704050350915,
+        0.49724538922936057
+      ],
+      "max_real": -1.0111823322844937,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 2.7755575615628914e-17
+    },
+    {
+      "param": 7.0,
+      "state": [
+        0.4982494224127005,
+        0.4972539682980772
+      ],
+      "max_real": -1.0108606546220735,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 6.206335383118183e-17
+    },
+    {
+      "param": 7.2,
+      "state": [
+        0.4983357707911296,
+        0.49726054117390583
+      ],
+      "max_real": -1.0106168167504754,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 1.3877787807814457e-16
+    },
+    {
+      "param": 7.4,
+      "state": [
+        0.49840217040208545,
+        0.49726558443764457
+      ],
+      "max_real": -1.010431248149854,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 5.551115123125783e-17
+    },
+    {
+      "param": 7.6,
+      "state": [
+        0.4984532617962584,
+        0.4972694584339749
+      ],
+      "max_real": -1.0102895954777138,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 1.3877787807814457e-16
+    },
+    {
+      "param": 7.8,
+      "state": [
+        0.498492593050615,
+        0.4972724368392154
+      ],
+      "max_real": -1.0101812143437823,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 6.206335383118183e-17
+    },
+    {
+      "param": 8.0,
+      "state": [
+        0.4985228822277692,
+        0.4972747282242576
+      ],
+      "max_real": -1.01009814202328,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 6.206335383118183e-17
+    },
+    {
+      "param": 8.2,
+      "state": [
+        0.4985462146620277,
+        0.4972764925599184
+      ],
+      "max_real": -1.0100343813158394,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 5.988320291363316e-10
+    },
+    {
+      "param": 8.4,
+      "state": [
+        0.49856419204953917,
+        0.49727785045554
+      ],
+      "max_real": -1.0099853913641206,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 3.552104874318328e-10
+    },
+    {
+      "param": 8.6,
+      "state": [
+        0.49857804576048,
+        0.4972788964384774
+      ],
+      "max_real": -1.009947719932673,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 2.1081735731766178e-10
+    },
+    {
+      "param": 8.8,
+      "state": [
+        0.4985887230643661,
+        0.4972797023368926
+      ],
+      "max_real": -1.0099187339711289,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 1.2517243340166838e-10
+    },
+    {
+      "param": 9.0,
+      "state": [
+        0.49859695307083024,
+        0.4972803233648002
+      ],
+      "max_real": -1.0098964202723129,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 7.434386628776416e-11
+    },
+    {
+      "param": 9.2,
+      "state": [
+        0.4986032971990342,
+        0.49728080199469016
+      ],
+      "max_real": -1.0098792366057578,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 4.416562422398306e-11
+    },
+    {
+      "param": 9.4,
+      "state": [
+        0.49860818787974526,
+        0.4972811709154787
+      ],
+      "max_real": -1.009865999784808,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 2.624230677124256e-11
+    },
+    {
+      "param": 9.6,
+      "state": [
+        0.4986119582707445,
+        0.4972814552966424
+      ],
+      "max_real": -1.0098558010385963,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 1.559466500086042e-11
+    },
+    {
+      "param": 9.8,
+      "state": [
+        0.4986148650942856,
+        0.49728167452414357
+      ],
+      "max_real": -1.009847941749405,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 9.268082869555785e-12
+    },
+    {
+      "param": 10.0,
+      "state": [
+        0.498617106201656,
+        0.4972818435330824
+      ],
+      "max_real": -1.0098418844878987,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 5.508676845142623e-12
+    },
+    {
+      "param": 10.2,
+      "state": [
+        0.4986188340900652,
+        0.49728197383177847
+      ],
+      "max_real": -1.0098372156049793,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 3.274446170707106e-12
+    },
+    {
+      "param": 10.4,
+      "state": [
+        0.49862016630924566,
+        0.49728207428933474
+      ],
+      "max_real": -1.009833616593284,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 1.946307573509387e-12
+    },
+    {
+      "param": 10.6,
+      "state": [
+        0.49862119347620526,
+        0.49728215174166956
+      ],
+      "max_real": -1.0098308421270306,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 1.1570756346909894e-12
+    },
+    {
+      "param": 10.8,
+      "state": [
+        0.49862198544950326,
+        0.49728221145807217
+      ],
+      "max_real": -1.0098287032017468,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 6.878113583842946e-13
+    },
+    {
+      "param": 11.0,
+      "state": [
+        0.49862259608666165,
+        0.49728225750051186
+      ],
+      "max_real": -1.0098270541769558,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 4.0886752005339863e-13
+    },
+    {
+      "param": 11.2,
+      "state": [
+        0.49862306691042885,
+        0.4972822930004266
+      ],
+      "max_real": -1.0098257828108452,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 2.430833565950228e-13
+    },
+    {
+      "param": 11.4,
+      "state": [
+        0.4986234299345013,
+        0.49728232037198977
+      ],
+      "max_real": -1.0098248025915817,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 1.4446786706401615e-13
+    },
+    {
+      "param": 11.6,
+      "state": [
+        0.49862370984161347,
+        0.4972823414764595
+      ],
+      "max_real": -1.0098240468333355,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 8.593142347546127e-14
+    },
+    {
+      "param": 11.8,
+      "state": [
+        0.4986239256625488,
+        0.49728235774884605
+      ],
+      "max_real": -1.0098234641293349,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 5.109801470837283e-14
+    },
+    {
+      "param": 12.0,
+      "state": [
+        0.4986240920705013,
+        0.49728237029554795
+      ],
+      "max_real": -1.0098230148491125,
+      "stable": true,
+      "kind": "stable_node",
+      "critical_im": 0.0,
+      "residual": 3.039240599418666e-14
+    }
+  ],
+  "events": [
+    {
+      "param": 1.3,
+      "kind": "hopf",
+      "detail": "stability change stable_focus -> unstable_focus; max_real -0.4257 -> 0.5545; critical |Im| = 0.0691"
+    },
+    {
+      "param": 3.7,
+      "kind": "hopf",
+      "detail": "stability change unstable_focus -> stable_focus; max_real 0.1283 -> -0.3705; critical |Im| = 1.1948"
+    }
+  ],
+  "failed_params": [
+    1.2,
+    1.4
+  ]
+}

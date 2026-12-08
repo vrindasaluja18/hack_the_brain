@@ -1,0 +1,200 @@
+{
+  "generated_unix": 1796712463,
+  "crate_version": "0.1.0",
+  "entries": [
+    {
+      "id": "0928a872cae5bf5d044e509a01d5a7d3ca3ba90594d05e91d3111472098434d0",
+      "name": "simulate",
+      "path": "baseline/record.json",
+      "metrics": {
+        "dim_90": 2.0,
+        "dominant_period": 7.824,
+        "mean_e": 0.16776335057073274,
+        "mean_i": 0.179553784820351,
+        "n_populations": 1.0,
+        "n_samples": 2001.0,
+        "oscillation_amplitude": 0.1444547316107576,
+        "participation_ratio": 1.327115440962544,
+        "spectral_radius": 11.489125293076055
+      }
+    },
+    {
+      "id": "bf7ce466ba4cebab08c006180aa938a8c817a59f0c18c7b0a84e64ca1949bd84",
+      "name": "stability",
+      "path": "stability/record.json",
+      "metrics": {
+        "equilibrium_found": 1.0,
+        "max_real": -0.5038048508041396,
+        "n_equilibria": 1.0,
+        "residual": 3.4696619460770683e-17,
+        "slow_mode_period": -1.0,
+        "spectral_radius": 0.8744599385831832,
+        "stable": 1.0,
+        "stable_dim": 2.0,
+        "unstable_dim": 0.0
+      }
+    },
+    {
+      "id": "8c2bede5f1febc95d4f9e00576d66aa9c0f20837c45a962b69240bf90e356f60",
+      "name": "bifurcation",
+      "path": "bifurcation_input/record.json",
+      "metrics": {
+        "first_event_param": 1.3,
+        "max_max_real": 0.5544574700229207,
+        "min_max_real": -1.204073918452126,
+        "n_events": 2.0,
+        "n_failed": 2.0,
+        "n_hopf": 2.0,
+        "n_points": 59.0,
+        "n_saddle_node": 0.0
+      }
+    },
+    {
+      "id": "7f17cb536c538e88f4a9dc3736514d610566d6dafeb7c0bec6f20038d8685428",
+      "name": "bifurcation",
+      "path": "bifurcation_ring_input/record.json",
+      "metrics": {
+        "first_event_param": 1.375,
+        "max_max_real": -0.15068002528209107,
+        "min_max_real": -1.0332297737062974,
+        "n_events": 1.0,
+        "n_failed": 0.0,
+        "n_hopf": 0.0,
+        "n_points": 41.0,
+        "n_saddle_node": 1.0
+      }
+    },
+    {
+      "id": "72f00e81f790023d64bc7796fcfda9278222866c6210fe56ce7af9232bb506f5",
+      "name": "manifold",
+      "path": "manifold_ring/record.json",
+      "metrics": {
+        "dim_90": 3.0,
+        "dim_95": 4.0,
+        "mean_curvature": 0.9572762554228168,
+        "mean_knn_radius": 0.0240082171173758,
+        "mean_linearity_residual": 0.103634896009888,
+        "median_curvature": 0.9101138201087728,
+        "n_features": 24.0,
+        "n_samples": 150.0,
+        "participation_ratio": 3.168589997279747,
+        "top_explained_fraction": 0.4634181974790176
+      }
+    },
+    {
+      "id": "4d963068d72e453d89fed2986067128fd8cca8de2f0e609ac1f0c0361bc024c3",
+      "name": "manifold",
+      "path": "manifold_random/record.json",
+      "metrics": {
+        "dim_90": 4.0,
+        "dim_95": 5.0,
+        "mean_curvature": 0.98759054865398,
+        "mean_knn_radius": 0.012344156579515785,
+        "mean_linearity_residual": 0.11236009401363647,
+        "median_curvature": 0.9610410216457268,
+        "n_features": 24.0,
+        "n_samples": 150.0,
+        "participation_ratio": 3.4816743808064596,
+        "top_explained_fraction": 0.42824636006114153
+      }
+    },
+    {
+      "id": "dacceaa9791f722a4d2bfe59955159e1c7439512afb9f8aaf69310967308cc7c",
+      "name": "manifold",
+      "path": "manifold_hierarchical/record.json",
+      "metrics": {
+        "dim_90": 1.0,
+        "dim_95": 1.0,
+        "mean_curvature": 3.968688729090201,
+        "mean_knn_radius": 0.020855439360976637,
+        "mean_linearity_residual": 0.4622595742095332,
+        "median_curvature": 3.9140612241165735,
+        "n_features": 24.0,
+        "n_samples": 150.0,
+        "participation_ratio": 1.001431302772772,
+        "top_explained_fraction": 0.9992850481663552
+      }
+    },
+    {
+      "id": "445f961b51e90dc3b82e7dc81975375220958b502419886f30d72cf9a80617a8",
+      "name": "perturbation",
+      "path": "perturb_single/record.json",
+      "metrics": {
+        "baseline_norm": 0.007260456158356121,
+        "peak_deviation": 0.5345785906239328,
+        "recovered": 1.0,
+        "recovery_time": 39.7,
+        "relative_peak": 73.62878845223146,
+        "response_participation_ratio": 1.0610839874692013,
+        "response_top_component_fraction": 0.9703362982991424
+      }
+    },
+    {
+      "id": "1fcc4a2f9ed1eba839257caa5097c0f8ae06601475d7c0e840ce2b1268c3e0ca",
+      "name": "perturbation",
+      "path": "perturb_ring_sub/record.json",
+      "metrics": {
+        "baseline_norm": 0.050363600466797755,
+        "peak_deviation": 0.05836391157348722,
+        "recovered": 1.0,
+        "recovery_time": 39.7,
+        "relative_peak": 1.1588510557501708,
+        "response_participation_ratio": 1.0000413583946188,
+        "response_top_component_fraction": 0.999979321230302
+      }
+    },
+    {
+      "id": "128106245f620ff776370cb97b67ca24ec593d67f807f01a05df67bb604bbdae",
+      "name": "perturbation",
+      "path": "perturb_ring_switch/record.json",
+      "metrics": {
+        "baseline_norm": 0.050363600466797755,
+        "peak_deviation": 1.1749894865428705,
+        "recovered": 0.0,
+        "recovery_time": 200.0,
+        "relative_peak": 23.33013278695499,
+        "response_participation_ratio": 1.002529065492886,
+        "response_top_component_fraction": 0.9987370622601904
+      }
+    },
+    {
+      "id": "53fcb7ff4a967c30f2e5045b0d13e25ce9c4f04c849994a9824b126e6839718e",
+      "name": "sensitivity",
+      "path": "sensitivity_input/record.json",
+      "metrics": {
+        "max_real_slope": -0.15026792573281145,
+        "mean_e_max": 0.4963097990063517,
+        "mean_e_min": 0.0,
+        "mean_e_slope": 0.23326782121583603,
+        "n_points": 31.0,
+        "stable_fraction": 1.0
+      }
+    },
+    {
+      "id": "c7c838045f0b9a518fd0d6b05695c952184d0efa60f02aea2e4f33ef45be108b",
+      "name": "sensitivity",
+      "path": "sensitivity_weight/record.json",
+      "metrics": {
+        "max_real_slope": -0.03350443762996445,
+        "mean_e_max": 0.4984912353473598,
+        "mean_e_min": 0.02607968288301454,
+        "mean_e_slope": 0.056633565613766486,
+        "n_points": 31.0,
+        "stable_fraction": 1.0
+      }
+    },
+    {
+      "id": "1f8e09541d44e2b203283d55f2d6457e3528ea89145c35c48429911dceabff6d",
+      "name": "connectivity_comparison",
+      "path": "connectivity/record.json",
+      "metrics": {
+        "max_participation_ratio": 3.323503381895729,
+        "n_cases": 4.0,
+        "ring_hier_chordal": 0.22038589641259995,
+        "ring_hier_mean_angle_deg": 12.652876606824815,
+        "ring_random_chordal": 0.10003659187374855,
+        "ring_random_mean_angle_deg": 3.149711361944273
+      }
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+[
+  {
+    "param": 2.0,
+    "metrics": {
+      "max_real_eigenvalue": -0.5047741130672999,
+      "mean_e": 0.02607968288301454,
+      "oscillation_amplitude": 3.1290278694282925e-17,
+      "participation_ratio": 1.1334736401763157,
+      "spectral_radius": 6.950255940665046,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 2.4,
+    "metrics": {
+      "max_real_eigenvalue": -0.5049543516280113,
+      "mean_e": 0.026649120058945822,
+      "oscillation_amplitude": 4.8673766857773444e-17,
+      "participation_ratio": 1.1353821693242285,
+      "spectral_radius": 6.892463829484322,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 2.8,
+    "metrics": {
+      "max_real_eigenvalue": -0.5051562607559441,
+      "mean_e": 0.027258793722797426,
+      "oscillation_amplitude": 1.5297469583871654e-16,
+      "participation_ratio": 1.1375981057776763,
+      "spectral_radius": 6.834183026576748,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 3.2,
+    "metrics": {
+      "max_real_eigenvalue": -0.5053842051032366,
+      "mean_e": 0.02791427593704927,
+      "oscillation_amplitude": 1.4602130057332033e-16,
+      "participation_ratio": 1.140192363037911,
+      "spectral_radius": 6.7754009210341035,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 3.6,
+    "metrics": {
+      "max_real_eigenvalue": -0.5056438452479963,
+      "mean_e": 0.028622377890250322,
+      "oscillation_amplitude": 6.953395265396205e-17,
+      "participation_ratio": 1.1432583334006967,
+      "spectral_radius": 6.716104350049196,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 4.0,
+    "metrics": {
+      "max_real_eigenvalue": -0.5059426697377012,
+      "mean_e": 0.029391550999146265,
+      "oscillation_amplitude": 4.5197069225075337e-17,
+      "participation_ratio": 1.146921389316586,
+      "spectral_radius": 6.656279564497701,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 4.4,
+    "metrics": {
+      "max_real_eigenvalue": -0.5062908185043424,
+      "mean_e": 0.030232466956605638,
+      "oscillation_amplitude": 4.1720371592377235e-17,
+      "participation_ratio": 1.1513536098187875,
+      "spectral_radius": 6.595912191710086,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 4.8,
+    "metrics": {
+      "max_real_eigenvalue": -0.5067024062591511,
+      "mean_e": 0.031158883334080067,
+      "oscillation_amplitude": 1.147310218790374e-16,
+      "participation_ratio": 1.1567974129146357,
+      "spectral_radius": 6.5349871951481004,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 5.2,
+    "metrics": {
+      "max_real_eigenvalue": -0.5071977478909553,
+      "mean_e": 0.03218898470890893,
+      "oscillation_amplitude": 1.390679053079241e-16,
+      "participation_ratio": 1.1636050708972125,
+      "spectral_radius": 6.4734888306654,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 5.6,
+    "metrics": {
+      "max_real_eigenvalue": -0.5078073133825114,
+      "mean_e": 0.03334755762704838,
+      "oscillation_amplitude": 1.251611147771317e-16,
+      "participation_ratio": 1.1723081305040246,
+      "spectral_radius": 6.411400598991584,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 6.0,
+    "metrics": {
+      "max_real_eigenvalue": -0.4920941839272804,
+      "mean_e": 0.03466972425653283,
+      "oscillation_amplitude": 1.321145100425279e-16,
+      "participation_ratio": 1.183747003653901,
+      "spectral_radius": 6.3487051940336325,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 6.4,
+    "metrics": {
+      "max_real_eigenvalue": -0.4725167118336879,
+      "mean_e": 0.0362078372701189,
+      "oscillation_amplitude": 2.294620437580748e-16,
+      "participation_ratio": 1.199332166152562,
+      "spectral_radius": 6.285384446535452,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 6.8,
+    "metrics": {
+      "max_real_eigenvalue": -0.4362389478275846,
+      "mean_e": 0.03804551868119374,
+      "oscillation_amplitude": 1.112543242463393e-16,
+      "participation_ratio": 1.22162634349074,
+      "spectral_radius": 6.221419262575841,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 7.2,
+    "metrics": {
+      "max_real_eigenvalue": -0.3662736692342976,
+      "mean_e": 0.040330493888401125,
+      "oscillation_amplitude": 9.039413845015067e-17,
+      "participation_ratio": 1.2558362462998163,
+      "spectral_radius": 6.962303204572304,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 7.6,
+    "metrics": {
+      "max_real_eigenvalue": -0.29670920659040445,
+      "mean_e": 0.043369950332227514,
+      "oscillation_amplitude": 1.097286341864029e-14,
+      "participation_ratio": 1.3145328069468771,
+      "spectral_radius": 7.840040771549754,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 8.0,
+    "metrics": {
+      "max_real_eigenvalue": -0.20424974126145415,
+      "mean_e": 0.04804857785131917,
+      "oscillation_amplitude": 4.103411585977527e-11,
+      "participation_ratio": 1.4395297212612084,
+      "spectral_radius": 8.582113422539003,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 8.4,
+    "metrics": {
+      "max_real_eigenvalue": -0.8184051550189901,
+      "mean_e": 0.49340458690336936,
+      "oscillation_amplitude": 7.563090232332764e-13,
+      "participation_ratio": 1.0070794035498258,
+      "spectral_radius": 9.252259399696898,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 8.8,
+    "metrics": {
+      "max_real_eigenvalue": -0.8059579193095047,
+      "mean_e": 0.4946250950538164,
+      "oscillation_amplitude": 2.1138321606804465e-15,
+      "participation_ratio": 1.0098196570339493,
+      "spectral_radius": 9.87646148875129,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 9.2,
+    "metrics": {
+      "max_real_eigenvalue": -0.7967884033233789,
+      "mean_e": 0.49555650343435426,
+      "oscillation_amplitude": 2.5032222955426342e-15,
+      "participation_ratio": 1.0121662535864846,
+      "spectral_radius": 10.468309173715454,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 9.6,
+    "metrics": {
+      "max_real_eigenvalue": -0.7899643206533808,
+      "mean_e": 0.49626860286592495,
+      "oscillation_amplitude": 4.450172969853572e-16,
+      "participation_ratio": 1.0141240583403692,
+      "spectral_radius": 11.035941833550284,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 10.0,
+    "metrics": {
+      "max_real_eigenvalue": -0.7848471442636296,
+      "mean_e": 0.4968138830074937,
+      "oscillation_amplitude": 2.1138321606804465e-15,
+      "participation_ratio": 1.0159815275147435,
+      "spectral_radius": 11.584676368784459,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 10.4,
+    "metrics": {
+      "max_real_eigenvalue": -0.7809876213786897,
+      "mean_e": 0.4972319744812836,
+      "oscillation_amplitude": 1.0012889182170536e-15,
+      "participation_ratio": 1.0179290263591838,
+      "spectral_radius": 12.11820329513686,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 10.8,
+    "metrics": {
+      "max_real_eigenvalue": -0.7780634535403471,
+      "mean_e": 0.49755289985610324,
+      "oscillation_amplitude": 4.450172969853572e-16,
+      "participation_ratio": 1.0201674936852778,
+      "spectral_radius": 12.639202116540618,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 11.2,
+    "metrics": {
+      "max_real_eigenvalue": -0.7758400100202208,
+      "mean_e": 0.4977994693349644,
+      "oscillation_amplitude": 0.0,
+      "participation_ratio": 1.0229572923567807,
+      "spectral_radius": 13.149687062588434,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 11.6,
+    "metrics": {
+      "max_real_eigenvalue": -0.7741445359161795,
+      "mean_e": 0.49798905693220924,
+      "oscillation_amplitude": 1.724442025818259e-15,
+      "participation_ratio": 1.0265902141760839,
+      "spectral_radius": 13.65121473392945,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 12.0,
+    "metrics": {
+      "max_real_eigenvalue": -0.7728486925437011,
+      "mean_e": 0.49813492452142044,
+      "oscillation_amplitude": 1.1125432424633928e-15,
+      "participation_ratio": 1.031154804795365,
+      "spectral_radius": 14.145015525194971,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 12.4,
+    "metrics": {
+      "max_real_eigenvalue": -0.7718564535479714,
+      "mean_e": 0.49824721366039454,
+      "oscillation_amplitude": 1.3906790530792412e-15,
+      "participation_ratio": 1.0362023902177544,
+      "spectral_radius": 14.63208040628586,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 12.8,
+    "metrics": {
+      "max_real_eigenvalue": -0.7710955535038705,
+      "mean_e": 0.49833369178101344,
+      "oscillation_amplitude": 7.787802697243751e-16,
+      "participation_ratio": 1.040971083814755,
+      "spectral_radius": 15.113220267337963,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 13.2,
+    "metrics": {
+      "max_real_eigenvalue": -0.770511352984627,
+      "mean_e": 0.4984003157334201,
+      "oscillation_amplitude": 0.0,
+      "participation_ratio": 1.0450089100029905,
+      "spectral_radius": 15.589107713331355,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 13.6,
+    "metrics": {
+      "max_real_eigenvalue": -0.7700623814908426,
+      "mean_e": 0.49845165882240483,
+      "oscillation_amplitude": 1.8356963500645983e-15,
+      "participation_ratio": 1.0482860434518753,
+      "spectral_radius": 16.060307246484918,
+      "stable": 1.0
+    }
+  },
+  {
+    "param": 14.0,
+    "metrics": {
+      "max_real_eigenvalue": -0.7697170654246385,
+      "mean_e": 0.4984912353473598,
+      "oscillation_amplitude": 1.8356963500645983e-15,
+      "participation_ratio": 1.0509542810806216,
+      "spectral_radius": 16.52729753999857,
+      "stable": 1.0
+    }
+  }
+]

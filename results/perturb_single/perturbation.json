@@ -1,0 +1,24 @@
+{
+  "baseline_mean_e": 0.007260068948002254,
+  "baseline_mean_i": 0.00007498331590938273,
+  "baseline_norm": 0.007260456158356121,
+  "baseline_state": [
+    0.007260068948002254,
+    0.00007498331590938273
+  ],
+  "peak_deviation": 0.5345785906239328,
+  "recovery_time": 39.7,
+  "relative_peak": 73.62878845223146,
+  "response_participation_ratio": 1.0610839874692013,
+  "response_top_component_fraction": 0.9703362982991423,
+  "stimulus": {
+    "amplitude": 4.0,
+    "duration": 5.0,
+    "inhibitory": false,
+    "onset": 30.0,
+    "targets": [
+      0
+    ],
+    "to_inhibitory": false
+  }
+}

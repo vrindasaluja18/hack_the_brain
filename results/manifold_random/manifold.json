@@ -1,0 +1,1014 @@
+{
+  "cumulative_variance": [
+    0.42824636006114153,
+    0.6640958637552467,
+    0.8646522787304797,
+    0.9325507647465944,
+    0.9901250402326236,
+    0.996416080088846,
+    0.9996872818523322,
+    0.9998570962702271,
+    0.9999598448128807,
+    0.9999845185925754,
+    0.9999962799185386,
+    0.9999999963796855,
+    0.9999999993363726,
+    0.9999999996384782,
+    0.9999999998290222,
+    0.9999999999389474,
+    0.9999999999593496,
+    0.9999999999783937,
+    0.99999999998947,
+    0.9999999999953132,
+    0.999999999997624,
+    0.9999999999988365,
+    0.999999999999606,
+    1.0
+  ],
+  "explained_variance_ratio": [
+    0.42824636006114153,
+    0.2358495036941051,
+    0.20055641497523305,
+    0.06789848601611466,
+    0.057574275486029176,
+    0.00629103985622241,
+    0.0032712017634862886,
+    0.0001698144178948317,
+    0.00010274854265359869,
+    0.000024673779694689264,
+    0.000011761325963193277,
+    3.7164611469675723e-6,
+    2.956687075859968e-9,
+    3.021055565696272e-10,
+    1.905439965463095e-10,
+    1.0992519577172092e-10,
+    2.0402218854476658e-11,
+    1.9044067162202976e-11,
+    1.1076273845296472e-11,
+    5.843194604074765e-12,
+    2.310805640597212e-12,
+    1.2124634533751508e-12,
+    7.694742510489932e-13,
+    3.9398320997483584e-13
+  ],
+  "local_geometry": [
+    {
+      "curvature": 0.4551941836744956,
+      "index": 0,
+      "linearity_residual": 0.03058212065261224,
+      "participation_ratio": 2.347983641453978
+    },
+    {
+      "curvature": 1.7406868819131345,
+      "index": 1,
+      "linearity_residual": 0.20544271162058478,
+      "participation_ratio": 3.762809922873821
+    },
+    {
+      "curvature": 0.7894056590553501,
+      "index": 2,
+      "linearity_residual": 0.07695191315784658,
+      "participation_ratio": 2.7880833613186384
+    },
+    {
+      "curvature": 0.870063306770376,
+      "index": 3,
+      "linearity_residual": 0.10794021149769144,
+      "participation_ratio": 3.0153639942801256
+    },
+    {
+      "curvature": 0.7216129937200846,
+      "index": 4,
+      "linearity_residual": 0.093590908316111,
+      "participation_ratio": 3.051301930310805
+    },
+    {
+      "curvature": 1.019980466041366,
+      "index": 5,
+      "linearity_residual": 0.1082942030254779,
+      "participation_ratio": 2.8173648259649684
+    },
+    {
+      "curvature": 0.9688105784661551,
+      "index": 6,
+      "linearity_residual": 0.08271402890636727,
+      "participation_ratio": 3.1740120879171885
+    },
+    {
+      "curvature": 0.9957153957007908,
+      "index": 7,
+      "linearity_residual": 0.10899005806159104,
+      "participation_ratio": 3.0631718947192814
+    },
+    {
+      "curvature": 1.3137136982183188,
+      "index": 8,
+      "linearity_residual": 0.13578386215144986,
+      "participation_ratio": 3.462722831679938
+    },
+    {
+      "curvature": 0.700727521562747,
+      "index": 9,
+      "linearity_residual": 0.07630075291810531,
+      "participation_ratio": 2.869443773516541
+    },
+    {
+      "curvature": 1.267579929809419,
+      "index": 10,
+      "linearity_residual": 0.13347782180905768,
+      "participation_ratio": 3.7188136524821864
+    },
+    {
+      "curvature": 0.9780748925847973,
+      "index": 11,
+      "linearity_residual": 0.09308229571861587,
+      "participation_ratio": 2.5115338625587804
+    },
+    {
+      "curvature": 1.6444845498768672,
+      "index": 12,
+      "linearity_residual": 0.1828903835249306,
+      "participation_ratio": 3.244241349059797
+    },
+    {
+      "curvature": 0.5813247015266012,
+      "index": 13,
+      "linearity_residual": 0.041592499497241545,
+      "participation_ratio": 2.5318580221764986
+    },
+    {
+      "curvature": 1.185439887064946,
+      "index": 14,
+      "linearity_residual": 0.17545147748629247,
+      "participation_ratio": 3.4573027363040145
+    },
+    {
+      "curvature": 1.1890562264877105,
+      "index": 15,
+      "linearity_residual": 0.10930022450067146,
+      "participation_ratio": 2.7981427449044127
+    },
+    {
+      "curvature": 1.1887251713731941,
+      "index": 16,
+      "linearity_residual": 0.1510951520598793,
+      "participation_ratio": 3.876925606799194
+    },
+    {
+      "curvature": 0.9099893441785233,
+      "index": 17,
+      "linearity_residual": 0.09029037515533779,
+      "participation_ratio": 3.303816379415416
+    },
+    {
+      "curvature": 0.6717592415472883,
+      "index": 18,
+      "linearity_residual": 0.0591130971809824,
+      "participation_ratio": 2.5605898190129524
+    },
+    {
+      "curvature": 0.5620782502876283,
+      "index": 19,
+      "linearity_residual": 0.048690881020253304,
+      "participation_ratio": 2.3648534769391563
+    },
+    {
+      "curvature": 1.0831145313664514,
+      "index": 20,
+      "linearity_residual": 0.1138219173371247,
+      "participation_ratio": 3.465690248784904
+    },
+    {
+      "curvature": 1.05169368134309,
+      "index": 21,
+      "linearity_residual": 0.14199113921177703,
+      "participation_ratio": 3.595223813697098
+    },
+    {
+      "curvature": 0.9175478402033906,
+      "index": 22,
+      "linearity_residual": 0.09718025508399833,
+      "participation_ratio": 2.972500925676467
+    },
+    {
+      "curvature": 1.0739457142717272,
+      "index": 23,
+      "linearity_residual": 0.149627875276592,
+      "participation_ratio": 3.6679525805978335
+    },
+    {
+      "curvature": 0.9034178316470071,
+      "index": 24,
+      "linearity_residual": 0.1276344393555466,
+      "participation_ratio": 3.353214803745814
+    },
+    {
+      "curvature": 0.9922961526299938,
+      "index": 25,
+      "linearity_residual": 0.10702894219648668,
+      "participation_ratio": 3.065599945153122
+    },
+    {
+      "curvature": 1.126847065902609,
+      "index": 26,
+      "linearity_residual": 0.14149332952825794,
+      "participation_ratio": 3.352077258997725
+    },
+    {
+      "curvature": 1.259992244416698,
+      "index": 27,
+      "linearity_residual": 0.14539092156343789,
+      "participation_ratio": 3.8040859530491593
+    },
+    {
+      "curvature": 1.2298814578251593,
+      "index": 28,
+      "linearity_residual": 0.1465984096283592,
+      "participation_ratio": 3.9348087554785223
+    },
+    {
+      "curvature": 1.264077805703655,
+      "index": 29,
+      "linearity_residual": 0.14234459319536055,
+      "participation_ratio": 3.3654305237302964
+    },
+    {
+      "curvature": 1.0729845757856695,
+      "index": 30,
+      "linearity_residual": 0.13957210361470196,
+      "participation_ratio": 3.575336987601046
+    },
+    {
+      "curvature": 0.8135446886857259,
+      "index": 31,
+      "linearity_residual": 0.10734099878531814,
+      "participation_ratio": 3.392240188804436
+    },
+    {
+      "curvature": 0.9101990822781223,
+      "index": 32,
+      "linearity_residual": 0.1258259835753835,
+      "participation_ratio": 3.3940321491304366
+    },
+    {
+      "curvature": 0.7299326733824772,
+      "index": 33,
+      "linearity_residual": 0.08258564474043069,
+      "participation_ratio": 2.7219628640158753
+    },
+    {
+      "curvature": 0.7620930359543666,
+      "index": 34,
+      "linearity_residual": 0.10791847230509027,
+      "participation_ratio": 3.269624927674717
+    },
+    {
+      "curvature": 0.8761166229459606,
+      "index": 35,
+      "linearity_residual": 0.09324343607793188,
+      "participation_ratio": 2.9167202074891643
+    },
+    {
+      "curvature": 0.8129950447875052,
+      "index": 36,
+      "linearity_residual": 0.09044289829265853,
+      "participation_ratio": 3.126465668271327
+    },
+    {
+      "curvature": 1.024384051206357,
+      "index": 37,
+      "linearity_residual": 0.13963531364768517,
+      "participation_ratio": 3.751422382923698
+    },
+    {
+      "curvature": 0.9627237994969795,
+      "index": 38,
+      "linearity_residual": 0.11067332711753293,
+      "participation_ratio": 3.326453195799646
+    },
+    {
+      "curvature": 1.163047168432708,
+      "index": 39,
+      "linearity_residual": 0.15184992709532047,
+      "participation_ratio": 3.4400363413548565
+    },
+    {
+      "curvature": 1.1122430904123033,
+      "index": 40,
+      "linearity_residual": 0.10577068439881916,
+      "participation_ratio": 3.4025816994332594
+    },
+    {
+      "curvature": 0.9827943945842782,
+      "index": 41,
+      "linearity_residual": 0.11423296537065317,
+      "participation_ratio": 3.2044542919755004
+    },
+    {
+      "curvature": 1.1758581189229187,
+      "index": 42,
+      "linearity_residual": 0.12215500376820804,
+      "participation_ratio": 2.949810949213371
+    },
+    {
+      "curvature": 0.8697341069209592,
+      "index": 43,
+      "linearity_residual": 0.11006852712271742,
+      "participation_ratio": 3.3843679750201425
+    },
+    {
+      "curvature": 0.9543410954389067,
+      "index": 44,
+      "linearity_residual": 0.10239730791606856,
+      "participation_ratio": 2.9238752077528214
+    },
+    {
+      "curvature": 1.3445796068962785,
+      "index": 45,
+      "linearity_residual": 0.16388222941003205,
+      "participation_ratio": 3.98824077376453
+    },
+    {
+      "curvature": 1.1490595313501701,
+      "index": 46,
+      "linearity_residual": 0.1297622119895238,
+      "participation_ratio": 3.181571775542046
+    },
+    {
+      "curvature": 0.92738616854112,
+      "index": 47,
+      "linearity_residual": 0.12003297270144633,
+      "participation_ratio": 3.178574609211256
+    },
+    {
+      "curvature": 1.0902103816767579,
+      "index": 48,
+      "linearity_residual": 0.1386647844623126,
+      "participation_ratio": 2.874911542048188
+    },
+    {
+      "curvature": 1.2903941139954542,
+      "index": 49,
+      "linearity_residual": 0.1386010818588396,
+      "participation_ratio": 3.7084128829843848
+    },
+    {
+      "curvature": 1.0911818594728087,
+      "index": 50,
+      "linearity_residual": 0.1376604466544811,
+      "participation_ratio": 3.635487087631058
+    },
+    {
+      "curvature": 0.7022855373597267,
+      "index": 51,
+      "linearity_residual": 0.06291995779119243,
+      "participation_ratio": 2.556466643927509
+    },
+    {
+      "curvature": 1.3653479904983052,
+      "index": 52,
+      "linearity_residual": 0.19310024859025662,
+      "participation_ratio": 4.067793600673448
+    },
+    {
+      "curvature": 0.7696546002679399,
+      "index": 53,
+      "linearity_residual": 0.05722410754064158,
+      "participation_ratio": 2.8384605855250267
+    },
+    {
+      "curvature": 1.5268982418321748,
+      "index": 54,
+      "linearity_residual": 0.18207601361618994,
+      "participation_ratio": 3.514781096549804
+    },
+    {
+      "curvature": 1.1350185243377642,
+      "index": 55,
+      "linearity_residual": 0.1279331968929944,
+      "participation_ratio": 3.227130648527508
+    },
+    {
+      "curvature": 1.1992292292288993,
+      "index": 56,
+      "linearity_residual": 0.136920826931777,
+      "participation_ratio": 3.3121464518759813
+    },
+    {
+      "curvature": 1.1506019398890799,
+      "index": 57,
+      "linearity_residual": 0.10989581434628198,
+      "participation_ratio": 3.0383459014571454
+    },
+    {
+      "curvature": 0.9101853158612471,
+      "index": 58,
+      "linearity_residual": 0.10768292786790139,
+      "participation_ratio": 3.2984738817784183
+    },
+    {
+      "curvature": 0.5576557426733088,
+      "index": 59,
+      "linearity_residual": 0.05310089482057965,
+      "participation_ratio": 2.6647093982183803
+    },
+    {
+      "curvature": 0.9239403895530444,
+      "index": 60,
+      "linearity_residual": 0.11259101408849768,
+      "participation_ratio": 2.4551904671372724
+    },
+    {
+      "curvature": 0.9242275533902558,
+      "index": 61,
+      "linearity_residual": 0.11472345958068399,
+      "participation_ratio": 3.1900470996592944
+    },
+    {
+      "curvature": 1.12614475456488,
+      "index": 62,
+      "linearity_residual": 0.13006319428746127,
+      "participation_ratio": 3.4230527048399795
+    },
+    {
+      "curvature": 0.8791732208223063,
+      "index": 63,
+      "linearity_residual": 0.0845775253935345,
+      "participation_ratio": 2.9763656095763302
+    },
+    {
+      "curvature": 0.9147046602064365,
+      "index": 64,
+      "linearity_residual": 0.10626270772267368,
+      "participation_ratio": 3.0825275723213403
+    },
+    {
+      "curvature": 1.0150437234237486,
+      "index": 65,
+      "linearity_residual": 0.13564924384405413,
+      "participation_ratio": 3.4001156634401766
+    },
+    {
+      "curvature": 0.9424569624996703,
+      "index": 66,
+      "linearity_residual": 0.10395012383097268,
+      "participation_ratio": 3.2751495171010316
+    },
+    {
+      "curvature": 0.909957549411017,
+      "index": 67,
+      "linearity_residual": 0.11117224309019405,
+      "participation_ratio": 3.020454465862799
+    },
+    {
+      "curvature": 0.6938710534960232,
+      "index": 68,
+      "linearity_residual": 0.06719464462920817,
+      "participation_ratio": 2.479848608849051
+    },
+    {
+      "curvature": 0.5186884786814194,
+      "index": 69,
+      "linearity_residual": 0.046756343505147,
+      "participation_ratio": 2.8252001290399766
+    },
+    {
+      "curvature": 1.041964303532566,
+      "index": 70,
+      "linearity_residual": 0.13228528435032838,
+      "participation_ratio": 3.2242209707025107
+    },
+    {
+      "curvature": 1.0980094246529435,
+      "index": 71,
+      "linearity_residual": 0.13044660646492826,
+      "participation_ratio": 3.1134236588866706
+    },
+    {
+      "curvature": 1.1203213238929228,
+      "index": 72,
+      "linearity_residual": 0.13829009043868956,
+      "participation_ratio": 3.4948278263516683
+    },
+    {
+      "curvature": 0.9819516484656255,
+      "index": 73,
+      "linearity_residual": 0.11748254626802973,
+      "participation_ratio": 2.9923555145066048
+    },
+    {
+      "curvature": 0.6121645502422368,
+      "index": 74,
+      "linearity_residual": 0.06313265947746369,
+      "participation_ratio": 2.294295749727752
+    },
+    {
+      "curvature": 0.8927600434892233,
+      "index": 75,
+      "linearity_residual": 0.08409320439591643,
+      "participation_ratio": 2.930266704329905
+    },
+    {
+      "curvature": 0.933993773011742,
+      "index": 76,
+      "linearity_residual": 0.10157344454966037,
+      "participation_ratio": 2.7678890829355667
+    },
+    {
+      "curvature": 1.0169112420433473,
+      "index": 77,
+      "linearity_residual": 0.11052268621875361,
+      "participation_ratio": 3.3545562793654526
+    },
+    {
+      "curvature": 0.6783919229591661,
+      "index": 78,
+      "linearity_residual": 0.08766318436173297,
+      "participation_ratio": 2.6303807233808176
+    },
+    {
+      "curvature": 0.8386398644555096,
+      "index": 79,
+      "linearity_residual": 0.07867494351928633,
+      "participation_ratio": 2.9542719759998337
+    },
+    {
+      "curvature": 1.168894098194651,
+      "index": 80,
+      "linearity_residual": 0.1172093520997495,
+      "participation_ratio": 3.029514085629602
+    },
+    {
+      "curvature": 0.7714991283197746,
+      "index": 81,
+      "linearity_residual": 0.07141762526893723,
+      "participation_ratio": 3.131615341330323
+    },
+    {
+      "curvature": 1.2220890433775717,
+      "index": 82,
+      "linearity_residual": 0.14209532121769136,
+      "participation_ratio": 3.5086763722606493
+    },
+    {
+      "curvature": 1.0778605487000366,
+      "index": 83,
+      "linearity_residual": 0.126310832624934,
+      "participation_ratio": 3.7248020826222836
+    },
+    {
+      "curvature": 1.0646894499706847,
+      "index": 84,
+      "linearity_residual": 0.11159192930031207,
+      "participation_ratio": 3.443028546847731
+    },
+    {
+      "curvature": 0.8528862234803083,
+      "index": 85,
+      "linearity_residual": 0.08304350909427397,
+      "participation_ratio": 2.9416306909178087
+    },
+    {
+      "curvature": 1.3438315454372578,
+      "index": 86,
+      "linearity_residual": 0.13926988698561074,
+      "participation_ratio": 3.3119197443701047
+    },
+    {
+      "curvature": 0.6860320492790379,
+      "index": 87,
+      "linearity_residual": 0.06276412552146392,
+      "participation_ratio": 2.5559903350446076
+    },
+    {
+      "curvature": 1.1768584089222511,
+      "index": 88,
+      "linearity_residual": 0.13917756842023105,
+      "participation_ratio": 3.5617574597515445
+    },
+    {
+      "curvature": 0.9797194393317299,
+      "index": 89,
+      "linearity_residual": 0.12201522703489796,
+      "participation_ratio": 3.5326348930818474
+    },
+    {
+      "curvature": 1.2846605631544779,
+      "index": 90,
+      "linearity_residual": 0.1738881328234463,
+      "participation_ratio": 3.6491736719808694
+    },
+    {
+      "curvature": 0.922523840122111,
+      "index": 91,
+      "linearity_residual": 0.11943235939420273,
+      "participation_ratio": 3.2051601894252206
+    },
+    {
+      "curvature": 0.8259283827842903,
+      "index": 92,
+      "linearity_residual": 0.08280413691795223,
+      "participation_ratio": 2.4424249687404926
+    },
+    {
+      "curvature": 0.9495314924715258,
+      "index": 93,
+      "linearity_residual": 0.1170674678669177,
+      "participation_ratio": 3.598197936575289
+    },
+    {
+      "curvature": 0.8227374554240392,
+      "index": 94,
+      "linearity_residual": 0.08133248744135714,
+      "participation_ratio": 3.0784705346216925
+    },
+    {
+      "curvature": 1.0704610579101577,
+      "index": 95,
+      "linearity_residual": 0.13186655957773483,
+      "participation_ratio": 3.162763418367514
+    },
+    {
+      "curvature": 0.9470961555511508,
+      "index": 96,
+      "linearity_residual": 0.10930940320746953,
+      "participation_ratio": 3.4889097400475797
+    },
+    {
+      "curvature": 0.9845524184124973,
+      "index": 97,
+      "linearity_residual": 0.11067699129860194,
+      "participation_ratio": 3.2595443917635873
+    },
+    {
+      "curvature": 0.6481730562671049,
+      "index": 98,
+      "linearity_residual": 0.059347007656425914,
+      "participation_ratio": 2.613125731742055
+    },
+    {
+      "curvature": 1.2951234970493228,
+      "index": 99,
+      "linearity_residual": 0.16594963933889664,
+      "participation_ratio": 3.607289019821901
+    },
+    {
+      "curvature": 0.9593582437944743,
+      "index": 100,
+      "linearity_residual": 0.10813925758422016,
+      "participation_ratio": 3.1661417376761944
+    },
+    {
+      "curvature": 1.1352029441344063,
+      "index": 101,
+      "linearity_residual": 0.1462510900488147,
+      "participation_ratio": 3.535227013675461
+    },
+    {
+      "curvature": 1.1593814377057972,
+      "index": 102,
+      "linearity_residual": 0.14538155514256218,
+      "participation_ratio": 3.395482422771651
+    },
+    {
+      "curvature": 1.618475007082959,
+      "index": 103,
+      "linearity_residual": 0.210580939740924,
+      "participation_ratio": 4.069592239491683
+    },
+    {
+      "curvature": 0.6557847970901619,
+      "index": 104,
+      "linearity_residual": 0.07186019682676983,
+      "participation_ratio": 3.0987260864993127
+    },
+    {
+      "curvature": 1.2032408930622436,
+      "index": 105,
+      "linearity_residual": 0.1304342807953091,
+      "participation_ratio": 2.9794209661029467
+    },
+    {
+      "curvature": 0.6652863262306202,
+      "index": 106,
+      "linearity_residual": 0.06658151382783416,
+      "participation_ratio": 3.269560971969186
+    },
+    {
+      "curvature": 1.0271408031886198,
+      "index": 107,
+      "linearity_residual": 0.10232286790887894,
+      "participation_ratio": 2.7871677495585656
+    },
+    {
+      "curvature": 0.9472153966599681,
+      "index": 108,
+      "linearity_residual": 0.10793984150950499,
+      "participation_ratio": 2.585955752240775
+    },
+    {
+      "curvature": 0.9025322026896577,
+      "index": 109,
+      "linearity_residual": 0.09264734211459792,
+      "participation_ratio": 2.4787365298658623
+    },
+    {
+      "curvature": 1.1799744107094565,
+      "index": 110,
+      "linearity_residual": 0.14616775500033807,
+      "participation_ratio": 3.54515882709818
+    },
+    {
+      "curvature": 0.8366200409454677,
+      "index": 111,
+      "linearity_residual": 0.10875842900632027,
+      "participation_ratio": 2.7038712022649847
+    },
+    {
+      "curvature": 1.1261264970494396,
+      "index": 112,
+      "linearity_residual": 0.15385332578846064,
+      "participation_ratio": 3.5374360646597034
+    },
+    {
+      "curvature": 1.1563856471723957,
+      "index": 113,
+      "linearity_residual": 0.16619300354206798,
+      "participation_ratio": 3.4990181158302334
+    },
+    {
+      "curvature": 0.8618676122702589,
+      "index": 114,
+      "linearity_residual": 0.09558367662546925,
+      "participation_ratio": 3.2982085520303532
+    },
+    {
+      "curvature": 1.0760075387593007,
+      "index": 115,
+      "linearity_residual": 0.1265760137573817,
+      "participation_ratio": 3.543587150872499
+    },
+    {
+      "curvature": 1.2614225461959077,
+      "index": 116,
+      "linearity_residual": 0.14811700598984312,
+      "participation_ratio": 3.4932899383455696
+    },
+    {
+      "curvature": 0.905103849280678,
+      "index": 117,
+      "linearity_residual": 0.09701481469999461,
+      "participation_ratio": 2.63362435514071
+    },
+    {
+      "curvature": 0.7819382212731312,
+      "index": 118,
+      "linearity_residual": 0.07575767832320321,
+      "participation_ratio": 3.110767274307359
+    },
+    {
+      "curvature": 1.4256368285415928,
+      "index": 119,
+      "linearity_residual": 0.17854784479547203,
+      "participation_ratio": 3.744773029027893
+    },
+    {
+      "curvature": 1.5450515046713318,
+      "index": 120,
+      "linearity_residual": 0.16168412943073163,
+      "participation_ratio": 3.504868384907408
+    },
+    {
+      "curvature": 1.007592030741265,
+      "index": 121,
+      "linearity_residual": 0.12537240706662886,
+      "participation_ratio": 3.4431102224404393
+    },
+    {
+      "curvature": 1.4892215039122314,
+      "index": 122,
+      "linearity_residual": 0.19455293803082332,
+      "participation_ratio": 3.8410596821370935
+    },
+    {
+      "curvature": 0.7842596189070472,
+      "index": 123,
+      "linearity_residual": 0.08195655690501799,
+      "participation_ratio": 2.926456222720604
+    },
+    {
+      "curvature": 0.8080759181113387,
+      "index": 124,
+      "linearity_residual": 0.0811928873525648,
+      "participation_ratio": 2.3466347249949253
+    },
+    {
+      "curvature": 1.200690594409613,
+      "index": 125,
+      "linearity_residual": 0.14732596894465858,
+      "participation_ratio": 3.436868636695526
+    },
+    {
+      "curvature": 0.8255697584600343,
+      "index": 126,
+      "linearity_residual": 0.07179487813625825,
+      "participation_ratio": 2.5191129679301723
+    },
+    {
+      "curvature": 0.4254656239133225,
+      "index": 127,
+      "linearity_residual": 0.026440640862504406,
+      "participation_ratio": 2.3330985076958686
+    },
+    {
+      "curvature": 0.7019050486522983,
+      "index": 128,
+      "linearity_residual": 0.07731515586770417,
+      "participation_ratio": 2.616703575618444
+    },
+    {
+      "curvature": 0.9203669592749995,
+      "index": 129,
+      "linearity_residual": 0.11259222722162425,
+      "participation_ratio": 2.793189213616746
+    },
+    {
+      "curvature": 0.8643962743925999,
+      "index": 130,
+      "linearity_residual": 0.1021025914383606,
+      "participation_ratio": 3.330281671294823
+    },
+    {
+      "curvature": 0.6463728443346474,
+      "index": 131,
+      "linearity_residual": 0.06129322616225462,
+      "participation_ratio": 2.9482559821641408
+    },
+    {
+      "curvature": 0.9358351560152813,
+      "index": 132,
+      "linearity_residual": 0.09950305450135216,
+      "participation_ratio": 3.079694850913941
+    },
+    {
+      "curvature": 0.8634352543310795,
+      "index": 133,
+      "linearity_residual": 0.09318082563099525,
+      "participation_ratio": 2.766683361944038
+    },
+    {
+      "curvature": 0.9520015332960095,
+      "index": 134,
+      "linearity_residual": 0.09557769604396674,
+      "participation_ratio": 2.7574426164822134
+    },
+    {
+      "curvature": 0.92925766490771,
+      "index": 135,
+      "linearity_residual": 0.1049549241604387,
+      "participation_ratio": 2.7357484093501796
+    },
+    {
+      "curvature": 0.9212508481786504,
+      "index": 136,
+      "linearity_residual": 0.10720640516167963,
+      "participation_ratio": 3.179097623006747
+    },
+    {
+      "curvature": 1.193195007860044,
+      "index": 137,
+      "linearity_residual": 0.1353953465083024,
+      "participation_ratio": 3.151340995115435
+    },
+    {
+      "curvature": 0.9079156415993483,
+      "index": 138,
+      "linearity_residual": 0.0868591182058437,
+      "participation_ratio": 2.8473563059954956
+    },
+    {
+      "curvature": 0.9245543205792317,
+      "index": 139,
+      "linearity_residual": 0.11639489684860947,
+      "participation_ratio": 3.140723708745257
+    },
+    {
+      "curvature": 1.1011758687450641,
+      "index": 140,
+      "linearity_residual": 0.1389904460931529,
+      "participation_ratio": 3.4430807835846062
+    },
+    {
+      "curvature": 0.9962325486521112,
+      "index": 141,
+      "linearity_residual": 0.09450103868193635,
+      "participation_ratio": 3.0796066149826746
+    },
+    {
+      "curvature": 0.875432697764282,
+      "index": 142,
+      "linearity_residual": 0.08805212775541643,
+      "participation_ratio": 2.798337085742086
+    },
+    {
+      "curvature": 1.1599019431988764,
+      "index": 143,
+      "linearity_residual": 0.13192885552036301,
+      "participation_ratio": 3.153759038137615
+    },
+    {
+      "curvature": 0.7217323603625969,
+      "index": 144,
+      "linearity_residual": 0.06412857967261555,
+      "participation_ratio": 2.6503706517636636
+    },
+    {
+      "curvature": 0.8386898159718474,
+      "index": 145,
+      "linearity_residual": 0.08976297834462608,
+      "participation_ratio": 3.180722254726655
+    },
+    {
+      "curvature": 1.0197871839478532,
+      "index": 146,
+      "linearity_residual": 0.08726976805700855,
+      "participation_ratio": 3.2034438504642893
+    },
+    {
+      "curvature": 0.6097171847446561,
+      "index": 147,
+      "linearity_residual": 0.06416356768251416,
+      "participation_ratio": 2.5998858168061956
+    },
+    {
+      "curvature": 1.0069377798584689,
+      "index": 148,
+      "linearity_residual": 0.11962646219971264,
+      "participation_ratio": 3.298078387398858
+    },
+    {
+      "curvature": 0.8294787292267233,
+      "index": 149,
+      "linearity_residual": 0.10265414748050963,
+      "participation_ratio": 3.2242330127458647
+    }
+  ],
+  "reconstruction_rmse": [
+    {
+      "k": 1,
+      "rmse": 0.0026032990665729437
+    },
+    {
+      "k": 2,
+      "rmse": 0.001995387601788282
+    },
+    {
+      "k": 3,
+      "rmse": 0.0012666162857844845
+    },
+    {
+      "k": 4,
+      "rmse": 0.0008941453216455513
+    },
+    {
+      "k": 5,
+      "rmse": 0.0003421269305372424
+    },
+    {
+      "k": 6,
+      "rmse": 0.00020610984733455474
+    },
+    {
+      "k": 7,
+      "rmse": 0.000060883012896434185
+    },
+    {
+      "k": 8,
+      "rmse": 0.00004115677869601546
+    },
+    {
+      "k": 9,
+      "rmse": 0.00002181676836377771
+    },
+    {
+      "k": 10,
+      "rmse": 0.000013546428643006594
+    }
+  ],
+  "summary": {
+    "dim_90": 4,
+    "dim_95": 5,
+    "local": {
+      "mean_curvature": 0.9875905486539801,
+      "mean_knn_radius": 0.012344156579515785,
+      "mean_linearity_residual": 0.11236009401363647,
+      "mean_participation_ratio": 3.1513191550485424,
+      "median_curvature": 0.9610410216457269,
+      "points": 150
+    },
+    "n_features": 24,
+    "n_samples": 150,
+    "participation_ratio": 3.4816743808064596,
+    "top_explained_fraction": 0.42824636006114153
+  }
+}

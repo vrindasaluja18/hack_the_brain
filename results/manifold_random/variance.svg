@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="344.0" y="26" text-anchor="middle" font-size="16" font-weight="600" fill='#222'>PCA spectrum of population states</text>
+<text x="344.0" y="446.0" text-anchor="middle" font-size="13" fill='#333'>component</text>
+<text x="18" y="223.0" text-anchor="middle" font-size="13" fill='#333' transform="rotate(-90 18 223.0)">explained variance</text>
+<line x1="81.2" y1="48.0" x2="81.2" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="81.2" y1="398.0" x2="81.2" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="81.2" y="416.0" text-anchor="middle" font-size="11" fill='#333'>0</text>
+<line x1="186.3" y1="48.0" x2="186.3" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="186.3" y1="398.0" x2="186.3" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="186.3" y="416.0" text-anchor="middle" font-size="11" fill='#333'>5</text>
+<line x1="291.4" y1="48.0" x2="291.4" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="291.4" y1="398.0" x2="291.4" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="291.4" y="416.0" text-anchor="middle" font-size="11" fill='#333'>10</text>
+<line x1="396.6" y1="48.0" x2="396.6" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="396.6" y1="398.0" x2="396.6" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="396.6" y="416.0" text-anchor="middle" font-size="11" fill='#333'>15</text>
+<line x1="501.7" y1="48.0" x2="501.7" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="501.7" y1="398.0" x2="501.7" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="501.7" y="416.0" text-anchor="middle" font-size="11" fill='#333'>20</text>
+<line x1="606.8" y1="48.0" x2="606.8" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="606.8" y1="398.0" x2="606.8" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="606.8" y="416.0" text-anchor="middle" font-size="11" fill='#333'>25</text>
+<line x1="78.0" y1="382.1" x2="610.0" y2="382.1" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="382.1" x2="73.0" y2="382.1" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="386.1" text-anchor="end" font-size="11" fill='#333'>0</text>
+<line x1="78.0" y1="223.0" x2="610.0" y2="223.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="223.0" x2="73.0" y2="223.0" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="227.0" text-anchor="end" font-size="11" fill='#333'>0.5</text>
+<line x1="78.0" y1="63.9" x2="610.0" y2="63.9" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="63.9" x2="73.0" y2="63.9" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="67.9" text-anchor="end" font-size="11" fill='#333'>1</text>
+<rect x="78.0" y="48.0" width="532.0" height="350.0" fill="none" stroke='#555' stroke-width="1.2"/>
+<clipPath id="plotclip"><rect x="78.0" y="48.0" width="532.0" height="350.0"/></clipPath>
+<g clip-path="url(#plotclip)"><path d="M102.18,245.83 L123.21,307.05 L144.24,318.28 L165.26,360.49 L186.29,363.77 L207.32,380.09 L228.35,381.05 L249.38,382.04 L270.40,382.06 L291.43,382.08 L312.46,382.09 L333.49,382.09 L354.51,382.09 L375.54,382.09 L396.57,382.09 L417.60,382.09 L438.62,382.09 L459.65,382.09 L480.68,382.09 L501.71,382.09 L522.74,382.09 L543.76,382.09 L564.79,382.09 L585.82,382.09" fill="none" stroke="#1f77b4" stroke-width="1.80" stroke-linejoin="round"/><path d="M102.18,245.83 L123.21,170.79 L144.24,106.97 L165.26,85.37 L186.29,67.05 L207.32,65.05 L228.35,64.01 L249.38,63.95 L270.40,63.92 L291.43,63.91 L312.46,63.91 L333.49,63.91 L354.51,63.91 L375.54,63.91 L396.57,63.91 L417.60,63.91 L438.62,63.91 L459.65,63.91 L480.68,63.91 L501.71,63.91 L522.74,63.91 L543.76,63.91 L564.79,63.91 L585.82,63.91" fill="none" stroke="#d62728" stroke-width="1.80" stroke-linejoin="round"/></g>
+<line x1="624.0" y1="54.0" x2="644.0" y2="54.0" stroke="#1f77b4" stroke-width="2.4"/>
+<text x="650.0" y="58.0" font-size="11" fill='#333'>per component</text>
+<line x1="624.0" y1="72.0" x2="644.0" y2="72.0" stroke="#d62728" stroke-width="2.4"/>
+<text x="650.0" y="76.0" font-size="11" fill='#333'>cumulative</text>
+</svg>

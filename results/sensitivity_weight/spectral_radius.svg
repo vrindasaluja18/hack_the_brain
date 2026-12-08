@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="344.0" y="26" text-anchor="middle" font-size="16" font-weight="600" fill='#222'>Sensitivity of spectral_radius to w_ee</text>
+<text x="344.0" y="446.0" text-anchor="middle" font-size="13" fill='#333'>w_ee</text>
+<text x="18" y="223.0" text-anchor="middle" font-size="13" fill='#333' transform="rotate(-90 18 223.0)">spectral_radius</text>
+<line x1="223.1" y1="48.0" x2="223.1" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="223.1" y1="398.0" x2="223.1" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="223.1" y="416.0" text-anchor="middle" font-size="11" fill='#333'>5</text>
+<line x1="424.6" y1="48.0" x2="424.6" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="424.6" y1="398.0" x2="424.6" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="424.6" y="416.0" text-anchor="middle" font-size="11" fill='#333'>10</text>
+<line x1="78.0" y1="265.4" x2="610.0" y2="265.4" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="265.4" x2="73.0" y2="265.4" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="269.4" text-anchor="end" font-size="11" fill='#333'>10</text>
+<line x1="78.0" y1="111.1" x2="610.0" y2="111.1" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="111.1" x2="73.0" y2="111.1" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="115.1" text-anchor="end" font-size="11" fill='#333'>15</text>
+<rect x="78.0" y="48.0" width="532.0" height="350.0" fill="none" stroke='#555' stroke-width="1.2"/>
+<clipPath id="plotclip"><rect x="78.0" y="48.0" width="532.0" height="350.0"/></clipPath>
+<g clip-path="url(#plotclip)"><path d="M102.18,359.59 L118.30,361.37 L134.42,363.17 L150.55,364.99 L166.67,366.82 L182.79,368.67 L198.91,370.53 L215.03,372.41 L231.15,374.31 L247.27,376.23 L263.39,378.16 L279.52,380.12 L295.64,382.09 L311.76,359.22 L327.88,332.12 L344.00,309.21 L360.12,288.52 L376.24,269.25 L392.36,250.97 L408.48,233.45 L424.61,216.51 L440.73,200.03 L456.85,183.95 L472.97,168.19 L489.09,152.70 L505.21,137.46 L521.33,122.42 L537.45,107.57 L553.58,92.87 L569.70,78.33 L585.82,63.91" fill="none" stroke="#1f77b4" stroke-width="1.80" stroke-linejoin="round"/></g>
+<line x1="624.0" y1="54.0" x2="644.0" y2="54.0" stroke="#1f77b4" stroke-width="2.4"/>
+<text x="650.0" y="58.0" font-size="11" fill='#333'>spectral_radius</text>
+</svg>

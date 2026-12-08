@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="344.0" y="26" text-anchor="middle" font-size="16" font-weight="600" fill='#222'>Sensitivity of max_real_eigenvalue to w_ee</text>
+<text x="344.0" y="446.0" text-anchor="middle" font-size="13" fill='#333'>w_ee</text>
+<text x="18" y="223.0" text-anchor="middle" font-size="13" fill='#333' transform="rotate(-90 18 223.0)">max_real_eigenvalue</text>
+<line x1="223.1" y1="48.0" x2="223.1" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="223.1" y1="398.0" x2="223.1" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="223.1" y="416.0" text-anchor="middle" font-size="11" fill='#333'>5</text>
+<line x1="424.6" y1="48.0" x2="424.6" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="424.6" y1="398.0" x2="424.6" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="424.6" y="416.0" text-anchor="middle" font-size="11" fill='#333'>10</text>
+<line x1="78.0" y1="372.6" x2="610.0" y2="372.6" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="372.6" x2="73.0" y2="372.6" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="376.6" text-anchor="end" font-size="11" fill='#333'>-0.8</text>
+<line x1="78.0" y1="268.9" x2="610.0" y2="268.9" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="268.9" x2="73.0" y2="268.9" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="272.9" text-anchor="end" font-size="11" fill='#333'>-0.6</text>
+<line x1="78.0" y1="165.3" x2="610.0" y2="165.3" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="165.3" x2="73.0" y2="165.3" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="169.3" text-anchor="end" font-size="11" fill='#333'>-0.4</text>
+<line x1="78.0" y1="61.7" x2="610.0" y2="61.7" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="61.7" x2="73.0" y2="61.7" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="65.7" text-anchor="end" font-size="11" fill='#333'>-0.2</text>
+<rect x="78.0" y="48.0" width="532.0" height="350.0" fill="none" stroke='#555' stroke-width="1.2"/>
+<clipPath id="plotclip"><rect x="78.0" y="48.0" width="532.0" height="350.0"/></clipPath>
+<g clip-path="url(#plotclip)"><path d="M102.18,219.60 L118.30,219.70 L134.42,219.80 L150.55,219.92 L166.67,220.06 L182.79,220.21 L198.91,220.39 L215.03,220.60 L231.15,220.86 L247.27,221.18 L263.39,213.04 L279.52,202.89 L295.64,184.10 L311.76,147.85 L327.88,111.81 L344.00,63.91 L360.12,382.09 L376.24,375.64 L392.36,370.89 L408.48,367.36 L424.61,364.71 L440.73,362.71 L456.85,361.19 L472.97,360.04 L489.09,359.16 L505.21,358.49 L521.33,357.97 L537.45,357.58 L553.58,357.28 L569.70,357.05 L585.82,356.87" fill="none" stroke="#1f77b4" stroke-width="1.80" stroke-linejoin="round"/></g>
+<line x1="624.0" y1="54.0" x2="644.0" y2="54.0" stroke="#1f77b4" stroke-width="2.4"/>
+<text x="650.0" y="58.0" font-size="11" fill='#333'>max_real_eigenvalue</text>
+</svg>

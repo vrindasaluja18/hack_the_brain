@@ -1,0 +1,40 @@
+{
+  "id": "bf7ce466ba4cebab08c006180aa938a8c817a59f0c18c7b0a84e64ca1949bd84",
+  "name": "stability",
+  "created_unix": 1796712463,
+  "seed": 42,
+  "crate_version": "0.1.0",
+  "config": {
+    "a_e": 1.3,
+    "a_i": 2.0,
+    "density": 0.5,
+    "kind": "single_column",
+    "long_range": 0.0,
+    "n": 1,
+    "p_e": 0.6,
+    "p_i": 0.0,
+    "random_seed": 42,
+    "ring_sigma": 1.5,
+    "target_spectral_radius": null,
+    "tau_e": 1.0,
+    "tau_i": 2.0,
+    "theta_e": 4.0,
+    "theta_i": 3.7,
+    "w_ee": 8.0,
+    "w_ei": 10.0,
+    "w_ie": 8.0,
+    "w_ii": 2.0
+  },
+  "metrics": {
+    "equilibrium_found": 1.0,
+    "max_real": -0.5038048508041396,
+    "n_equilibria": 1.0,
+    "residual": 3.4696619460770683e-17,
+    "slow_mode_period": -1.0,
+    "spectral_radius": 0.8744599385831832,
+    "stable": 1.0,
+    "stable_dim": 2.0,
+    "unstable_dim": 0.0
+  },
+  "notes": []
+}

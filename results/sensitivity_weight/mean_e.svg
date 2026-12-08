@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="344.0" y="26" text-anchor="middle" font-size="16" font-weight="600" fill='#222'>Sensitivity of mean_e to w_ee</text>
+<text x="344.0" y="446.0" text-anchor="middle" font-size="13" fill='#333'>w_ee</text>
+<text x="18" y="223.0" text-anchor="middle" font-size="13" fill='#333' transform="rotate(-90 18 223.0)">mean_e</text>
+<line x1="223.1" y1="48.0" x2="223.1" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="223.1" y1="398.0" x2="223.1" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="223.1" y="416.0" text-anchor="middle" font-size="11" fill='#333'>5</text>
+<line x1="424.6" y1="48.0" x2="424.6" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="424.6" y1="398.0" x2="424.6" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="424.6" y="416.0" text-anchor="middle" font-size="11" fill='#333'>10</text>
+<line x1="78.0" y1="265.0" x2="610.0" y2="265.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="265.0" x2="73.0" y2="265.0" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="269.0" text-anchor="end" font-size="11" fill='#333'>0.2</text>
+<line x1="78.0" y1="130.2" x2="610.0" y2="130.2" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="130.2" x2="73.0" y2="130.2" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="134.2" text-anchor="end" font-size="11" fill='#333'>0.4</text>
+<rect x="78.0" y="48.0" width="532.0" height="350.0" fill="none" stroke='#555' stroke-width="1.2"/>
+<clipPath id="plotclip"><rect x="78.0" y="48.0" width="532.0" height="350.0"/></clipPath>
+<g clip-path="url(#plotclip)"><path d="M102.18,382.09 L118.30,381.71 L134.42,381.30 L150.55,380.86 L166.67,380.38 L182.79,379.86 L198.91,379.29 L215.03,378.67 L231.15,377.98 L247.27,377.20 L263.39,376.31 L279.52,375.27 L295.64,374.03 L311.76,372.49 L327.88,370.45 L344.00,367.29 L360.12,67.34 L376.24,66.51 L392.36,65.89 L408.48,65.41 L424.61,65.04 L440.73,64.76 L456.85,64.54 L472.97,64.38 L489.09,64.25 L505.21,64.15 L521.33,64.07 L537.45,64.02 L553.58,63.97 L569.70,63.94 L585.82,63.91" fill="none" stroke="#1f77b4" stroke-width="1.80" stroke-linejoin="round"/></g>
+<line x1="624.0" y1="54.0" x2="644.0" y2="54.0" stroke="#1f77b4" stroke-width="2.4"/>
+<text x="650.0" y="58.0" font-size="11" fill='#333'>mean_e</text>
+</svg>

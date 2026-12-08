@@ -1,0 +1,41 @@
+{
+  "id": "72f00e81f790023d64bc7796fcfda9278222866c6210fe56ce7af9232bb506f5",
+  "name": "manifold",
+  "created_unix": 1796712466,
+  "seed": 42,
+  "crate_version": "0.1.0",
+  "config": {
+    "a_e": 1.3,
+    "a_i": 2.0,
+    "density": 0.5,
+    "kind": "ring",
+    "long_range": 2.0,
+    "n": 12,
+    "p_e": 1.0,
+    "p_i": 0.0,
+    "random_seed": 42,
+    "ring_sigma": 1.5,
+    "target_spectral_radius": null,
+    "tau_e": 1.0,
+    "tau_i": 2.0,
+    "theta_e": 4.0,
+    "theta_i": 3.7,
+    "w_ee": 6.0,
+    "w_ei": 8.0,
+    "w_ie": 6.0,
+    "w_ii": 2.0
+  },
+  "metrics": {
+    "dim_90": 3.0,
+    "dim_95": 4.0,
+    "mean_curvature": 0.9572762554228168,
+    "mean_knn_radius": 0.0240082171173758,
+    "mean_linearity_residual": 0.103634896009888,
+    "median_curvature": 0.9101138201087728,
+    "n_features": 24.0,
+    "n_samples": 150.0,
+    "participation_ratio": 3.168589997279747,
+    "top_explained_fraction": 0.46341819747901764
+  },
+  "notes": []
+}

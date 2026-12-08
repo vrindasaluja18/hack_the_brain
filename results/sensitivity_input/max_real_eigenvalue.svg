@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="344.0" y="26" text-anchor="middle" font-size="16" font-weight="600" fill='#222'>Sensitivity of max_real_eigenvalue to p_e</text>
+<text x="344.0" y="446.0" text-anchor="middle" font-size="13" fill='#333'>p_e</text>
+<text x="18" y="223.0" text-anchor="middle" font-size="13" fill='#333' transform="rotate(-90 18 223.0)">max_real_eigenvalue</text>
+<line x1="102.2" y1="48.0" x2="102.2" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="102.2" y1="398.0" x2="102.2" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="102.2" y="416.0" text-anchor="middle" font-size="11" fill='#333'>0</text>
+<line x1="263.4" y1="48.0" x2="263.4" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="263.4" y1="398.0" x2="263.4" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="263.4" y="416.0" text-anchor="middle" font-size="11" fill='#333'>1</text>
+<line x1="424.6" y1="48.0" x2="424.6" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="424.6" y1="398.0" x2="424.6" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="424.6" y="416.0" text-anchor="middle" font-size="11" fill='#333'>2</text>
+<line x1="585.8" y1="48.0" x2="585.8" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="585.8" y1="398.0" x2="585.8" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="585.8" y="416.0" text-anchor="middle" font-size="11" fill='#333'>3</text>
+<line x1="78.0" y1="366.9" x2="610.0" y2="366.9" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="366.9" x2="73.0" y2="366.9" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="370.9" text-anchor="end" font-size="11" fill='#333'>-1</text>
+<line x1="78.0" y1="275.8" x2="610.0" y2="275.8" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="275.8" x2="73.0" y2="275.8" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="279.8" text-anchor="end" font-size="11" fill='#333'>-0.8</text>
+<line x1="78.0" y1="184.6" x2="610.0" y2="184.6" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="184.6" x2="73.0" y2="184.6" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="188.6" text-anchor="end" font-size="11" fill='#333'>-0.6</text>
+<line x1="78.0" y1="93.4" x2="610.0" y2="93.4" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="93.4" x2="73.0" y2="93.4" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="97.4" text-anchor="end" font-size="11" fill='#333'>-0.4</text>
+<rect x="78.0" y="48.0" width="532.0" height="350.0" fill="none" stroke='#555' stroke-width="1.2"/>
+<clipPath id="plotclip"><rect x="78.0" y="48.0" width="532.0" height="350.0"/></clipPath>
+<g clip-path="url(#plotclip)"><path d="M102.18,139.76 L118.30,139.81 L134.42,139.86 L150.55,139.91 L166.67,139.99 L182.79,140.08 L198.91,140.19 L215.03,140.34 L231.15,140.54 L247.27,140.81 L263.39,141.19 L279.52,141.81 L295.64,135.40 L311.76,63.91 L327.88,382.09 L344.00,355.28 L360.12,337.69 L376.24,324.74 L392.36,314.70 L408.48,306.66 L424.61,300.08 L440.73,294.62 L456.85,290.04 L472.97,286.16 L489.09,282.86 L505.21,280.04 L521.33,277.62 L537.45,275.53 L553.58,273.72 L569.70,272.16 L585.82,270.80" fill="none" stroke="#1f77b4" stroke-width="1.80" stroke-linejoin="round"/></g>
+<line x1="624.0" y1="54.0" x2="644.0" y2="54.0" stroke="#1f77b4" stroke-width="2.4"/>
+<text x="650.0" y="58.0" font-size="11" fill='#333'>max_real_eigenvalue</text>
+</svg>

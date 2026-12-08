@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="344.0" y="26" text-anchor="middle" font-size="16" font-weight="600" fill='#222'>Sensitivity of mean_e to p_e</text>
+<text x="344.0" y="446.0" text-anchor="middle" font-size="13" fill='#333'>p_e</text>
+<text x="18" y="223.0" text-anchor="middle" font-size="13" fill='#333' transform="rotate(-90 18 223.0)">mean_e</text>
+<line x1="102.2" y1="48.0" x2="102.2" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="102.2" y1="398.0" x2="102.2" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="102.2" y="416.0" text-anchor="middle" font-size="11" fill='#333'>0</text>
+<line x1="263.4" y1="48.0" x2="263.4" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="263.4" y1="398.0" x2="263.4" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="263.4" y="416.0" text-anchor="middle" font-size="11" fill='#333'>1</text>
+<line x1="424.6" y1="48.0" x2="424.6" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="424.6" y1="398.0" x2="424.6" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="424.6" y="416.0" text-anchor="middle" font-size="11" fill='#333'>2</text>
+<line x1="585.8" y1="48.0" x2="585.8" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="585.8" y1="398.0" x2="585.8" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="585.8" y="416.0" text-anchor="middle" font-size="11" fill='#333'>3</text>
+<line x1="78.0" y1="382.1" x2="610.0" y2="382.1" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="382.1" x2="73.0" y2="382.1" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="386.1" text-anchor="end" font-size="11" fill='#333'>0</text>
+<line x1="78.0" y1="253.9" x2="610.0" y2="253.9" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="253.9" x2="73.0" y2="253.9" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="257.9" text-anchor="end" font-size="11" fill='#333'>0.2</text>
+<line x1="78.0" y1="125.7" x2="610.0" y2="125.7" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="125.7" x2="73.0" y2="125.7" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="129.7" text-anchor="end" font-size="11" fill='#333'>0.4</text>
+<rect x="78.0" y="48.0" width="532.0" height="350.0" fill="none" stroke='#555' stroke-width="1.2"/>
+<clipPath id="plotclip"><rect x="78.0" y="48.0" width="532.0" height="350.0"/></clipPath>
+<g clip-path="url(#plotclip)"><path d="M102.18,382.09 L118.30,381.56 L134.42,380.94 L150.55,380.21 L166.67,379.36 L182.79,378.35 L198.91,377.14 L215.03,375.69 L231.15,373.92 L247.27,371.72 L263.39,368.91 L279.52,365.18 L295.64,359.86 L311.76,350.78 L327.88,75.30 L344.00,73.59 L360.12,72.12 L376.24,70.86 L392.36,69.78 L408.48,68.84 L424.61,68.03 L440.73,67.32 L456.85,66.70 L472.97,66.17 L489.09,65.70 L505.21,65.29 L521.33,64.94 L537.45,64.63 L553.58,64.36 L569.70,64.12 L585.82,63.91" fill="none" stroke="#1f77b4" stroke-width="1.80" stroke-linejoin="round"/></g>
+<line x1="624.0" y1="54.0" x2="644.0" y2="54.0" stroke="#1f77b4" stroke-width="2.4"/>
+<text x="650.0" y="58.0" font-size="11" fill='#333'>mean_e</text>
+</svg>

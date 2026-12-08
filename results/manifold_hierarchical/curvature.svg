@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="344.0" y="26" text-anchor="middle" font-size="16" font-weight="600" fill='#222'>Local curvature distribution</text>
+<text x="344.0" y="446.0" text-anchor="middle" font-size="13" fill='#333'>curvature</text>
+<text x="18" y="223.0" text-anchor="middle" font-size="13" fill='#333' transform="rotate(-90 18 223.0)">count</text>
+<line x1="137.0" y1="48.0" x2="137.0" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="137.0" y1="398.0" x2="137.0" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="137.0" y="416.0" text-anchor="middle" font-size="11" fill='#333'>2</text>
+<line x1="288.9" y1="48.0" x2="288.9" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="288.9" y1="398.0" x2="288.9" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="288.9" y="416.0" text-anchor="middle" font-size="11" fill='#333'>4</text>
+<line x1="440.9" y1="48.0" x2="440.9" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="440.9" y1="398.0" x2="440.9" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="440.9" y="416.0" text-anchor="middle" font-size="11" fill='#333'>6</text>
+<line x1="592.8" y1="48.0" x2="592.8" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="592.8" y1="398.0" x2="592.8" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="592.8" y="416.0" text-anchor="middle" font-size="11" fill='#333'>8</text>
+<line x1="78.0" y1="382.1" x2="610.0" y2="382.1" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="382.1" x2="73.0" y2="382.1" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="386.1" text-anchor="end" font-size="11" fill='#333'>0</text>
+<line x1="78.0" y1="249.5" x2="610.0" y2="249.5" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="249.5" x2="73.0" y2="249.5" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="253.5" text-anchor="end" font-size="11" fill='#333'>5</text>
+<line x1="78.0" y1="116.9" x2="610.0" y2="116.9" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="116.9" x2="73.0" y2="116.9" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="120.9" text-anchor="end" font-size="11" fill='#333'>10</text>
+<rect x="78.0" y="48.0" width="532.0" height="350.0" fill="none" stroke='#555' stroke-width="1.2"/>
+<clipPath id="plotclip"><rect x="78.0" y="48.0" width="532.0" height="350.0"/></clipPath>
+<g clip-path="url(#plotclip)"><path d="M102.18,329.06 L118.86,276.03 L135.54,302.55 L152.21,223.00 L168.89,249.52 L185.57,63.91 L202.24,169.97 L218.92,90.42 L235.60,249.52 L252.28,116.94 L268.95,169.97 L285.63,143.45 L302.31,63.91 L318.98,196.48 L335.66,63.91 L352.34,276.03 L369.02,276.03 L385.69,329.06 L402.37,196.48 L419.05,276.03 L435.72,329.06 L452.40,249.52 L469.08,355.58 L485.76,355.58 L502.43,355.58 L519.11,382.09 L535.79,355.58 L552.46,382.09 L569.14,329.06 L585.82,329.06" fill="none" stroke="#9467bd" stroke-width="1.80" stroke-linejoin="round"/></g>
+<line x1="624.0" y1="54.0" x2="644.0" y2="54.0" stroke="#9467bd" stroke-width="2.4"/>
+<text x="650.0" y="58.0" font-size="11" fill='#333'>curvature</text>
+</svg>

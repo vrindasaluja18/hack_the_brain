@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="344.0" y="26" text-anchor="middle" font-size="16" font-weight="600" fill='#222'>Equilibrium branch along p_e</text>
+<text x="344.0" y="446.0" text-anchor="middle" font-size="13" fill='#333'>p_e</text>
+<text x="18" y="223.0" text-anchor="middle" font-size="13" fill='#333' transform="rotate(-90 18 223.0)">mean E</text>
+<line x1="102.2" y1="48.0" x2="102.2" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="102.2" y1="398.0" x2="102.2" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="102.2" y="416.0" text-anchor="middle" font-size="11" fill='#333'>0</text>
+<line x1="303.7" y1="48.0" x2="303.7" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="303.7" y1="398.0" x2="303.7" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="303.7" y="416.0" text-anchor="middle" font-size="11" fill='#333'>5</text>
+<line x1="505.2" y1="48.0" x2="505.2" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="505.2" y1="398.0" x2="505.2" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="505.2" y="416.0" text-anchor="middle" font-size="11" fill='#333'>10</text>
+<line x1="78.0" y1="382.1" x2="610.0" y2="382.1" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="382.1" x2="73.0" y2="382.1" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="386.1" text-anchor="end" font-size="11" fill='#333'>0</text>
+<line x1="78.0" y1="254.5" x2="610.0" y2="254.5" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="254.5" x2="73.0" y2="254.5" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="258.5" text-anchor="end" font-size="11" fill='#333'>0.2</text>
+<line x1="78.0" y1="126.8" x2="610.0" y2="126.8" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="126.8" x2="73.0" y2="126.8" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="130.8" text-anchor="end" font-size="11" fill='#333'>0.4</text>
+<rect x="78.0" y="48.0" width="532.0" height="350.0" fill="none" stroke='#555' stroke-width="1.2"/>
+<line x1="154.6" y1="48.0" x2="154.6" y2="398.0" stroke="#ff7f0e" stroke-width="1" stroke-dasharray="6 4"/><line x1="251.3" y1="48.0" x2="251.3" y2="398.0" stroke="#ff7f0e" stroke-width="1" stroke-dasharray="6 4"/><clipPath id="plotclip"><rect x="78.0" y="48.0" width="532.0" height="350.0"/></clipPath>
+<g clip-path="url(#plotclip)"><path d="M102.18,382.09 L110.24,380.88 L118.30,379.17 L126.36,376.61 L134.42,372.46 L142.48,363.79 L166.67,234.86 L174.73,226.02 L182.79,217.67 L190.85,209.57 L198.91,201.54 L206.97,193.42 L215.03,185.05 L223.09,176.17 L231.15,166.40 L239.21,154.95 L247.27,139.45 L255.33,105.50 L263.39,83.77 L271.45,76.69 L279.52,72.81 L287.58,70.33 L295.64,68.64 L303.70,67.44 L311.76,66.57 L319.82,65.92 L327.88,65.44 L335.94,65.08 L344.00,64.80 L352.06,64.59 L360.12,64.44 L368.18,64.31 L376.24,64.22 L384.30,64.15 L392.36,64.09 L400.42,64.05 L408.48,64.02 L416.55,63.99 L424.61,63.97 L432.67,63.96 L440.73,63.95 L448.79,63.94 L456.85,63.93 L464.91,63.93 L472.97,63.92 L481.03,63.92 L489.09,63.92 L497.15,63.91 L505.21,63.91 L513.27,63.91 L521.33,63.91 L529.39,63.91 L537.45,63.91 L545.52,63.91 L553.58,63.91 L561.64,63.91 L569.70,63.91 L577.76,63.91 L585.82,63.91" fill="none" stroke="#2ca02c" stroke-width="1.80" stroke-linejoin="round"/></g>
+<line x1="624.0" y1="54.0" x2="644.0" y2="54.0" stroke="#2ca02c" stroke-width="2.4"/>
+<text x="650.0" y="58.0" font-size="11" fill='#333'>mean E</text>
+</svg>

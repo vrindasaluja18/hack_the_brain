@@ -1,0 +1,39 @@
+{
+  "id": "7f17cb536c538e88f4a9dc3736514d610566d6dafeb7c0bec6f20038d8685428",
+  "name": "bifurcation",
+  "created_unix": 1796712463,
+  "seed": 42,
+  "crate_version": "0.1.0",
+  "config": {
+    "a_e": 1.3,
+    "a_i": 2.0,
+    "density": 0.5,
+    "kind": "ring",
+    "long_range": 2.0,
+    "n": 6,
+    "p_e": 0.8,
+    "p_i": 0.0,
+    "random_seed": 42,
+    "ring_sigma": 1.5,
+    "target_spectral_radius": null,
+    "tau_e": 1.0,
+    "tau_i": 2.0,
+    "theta_e": 4.0,
+    "theta_i": 3.7,
+    "w_ee": 6.0,
+    "w_ei": 8.0,
+    "w_ie": 6.0,
+    "w_ii": 2.0
+  },
+  "metrics": {
+    "first_event_param": 1.375,
+    "max_max_real": -0.15068002528209107,
+    "min_max_real": -1.0332297737062974,
+    "n_events": 1.0,
+    "n_failed": 0.0,
+    "n_hopf": 0.0,
+    "n_points": 41.0,
+    "n_saddle_node": 1.0
+  },
+  "notes": []
+}

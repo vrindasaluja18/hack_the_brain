@@ -1,0 +1,40 @@
+{
+  "id": "0928a872cae5bf5d044e509a01d5a7d3ca3ba90594d05e91d3111472098434d0",
+  "name": "simulate",
+  "created_unix": 1796712463,
+  "seed": 42,
+  "crate_version": "0.1.0",
+  "config": {
+    "a_e": 1.3,
+    "a_i": 2.0,
+    "density": 0.5,
+    "kind": "single_column",
+    "long_range": 0.0,
+    "n": 1,
+    "p_e": 2.0,
+    "p_i": 0.0,
+    "random_seed": 42,
+    "ring_sigma": 1.5,
+    "target_spectral_radius": null,
+    "tau_e": 1.0,
+    "tau_i": 2.0,
+    "theta_e": 4.0,
+    "theta_i": 3.7,
+    "w_ee": 16.0,
+    "w_ei": 12.0,
+    "w_ie": 15.0,
+    "w_ii": 3.0
+  },
+  "metrics": {
+    "dim_90": 2.0,
+    "dominant_period": 7.824,
+    "mean_e": 0.16776335057073274,
+    "mean_i": 0.179553784820351,
+    "n_populations": 1.0,
+    "n_samples": 2001.0,
+    "oscillation_amplitude": 0.1444547316107576,
+    "participation_ratio": 1.3271154409625439,
+    "spectral_radius": 11.489125293076057
+  },
+  "notes": []
+}

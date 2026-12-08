@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="344.0" y="26" text-anchor="middle" font-size="16" font-weight="600" fill='#222'>Sensitivity of participation_ratio to p_e</text>
+<text x="344.0" y="446.0" text-anchor="middle" font-size="13" fill='#333'>p_e</text>
+<text x="18" y="223.0" text-anchor="middle" font-size="13" fill='#333' transform="rotate(-90 18 223.0)">participation_ratio</text>
+<line x1="102.2" y1="48.0" x2="102.2" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="102.2" y1="398.0" x2="102.2" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="102.2" y="416.0" text-anchor="middle" font-size="11" fill='#333'>0</text>
+<line x1="263.4" y1="48.0" x2="263.4" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="263.4" y1="398.0" x2="263.4" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="263.4" y="416.0" text-anchor="middle" font-size="11" fill='#333'>1</text>
+<line x1="424.6" y1="48.0" x2="424.6" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="424.6" y1="398.0" x2="424.6" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="424.6" y="416.0" text-anchor="middle" font-size="11" fill='#333'>2</text>
+<line x1="585.8" y1="48.0" x2="585.8" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="585.8" y1="398.0" x2="585.8" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="585.8" y="416.0" text-anchor="middle" font-size="11" fill='#333'>3</text>
+<line x1="78.0" y1="392.6" x2="610.0" y2="392.6" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="392.6" x2="73.0" y2="392.6" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="396.6" text-anchor="end" font-size="11" fill='#333'>1</text>
+<line x1="78.0" y1="308.0" x2="610.0" y2="308.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="308.0" x2="73.0" y2="308.0" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="312.0" text-anchor="end" font-size="11" fill='#333'>1.1</text>
+<line x1="78.0" y1="223.4" x2="610.0" y2="223.4" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="223.4" x2="73.0" y2="223.4" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="227.4" text-anchor="end" font-size="11" fill='#333'>1.2</text>
+<line x1="78.0" y1="138.8" x2="610.0" y2="138.8" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="138.8" x2="73.0" y2="138.8" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="142.8" text-anchor="end" font-size="11" fill='#333'>1.3</text>
+<line x1="78.0" y1="54.3" x2="610.0" y2="54.3" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="54.3" x2="73.0" y2="54.3" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="58.3" text-anchor="end" font-size="11" fill='#333'>1.4</text>
+<rect x="78.0" y="48.0" width="532.0" height="350.0" fill="none" stroke='#555' stroke-width="1.2"/>
+<clipPath id="plotclip"><rect x="78.0" y="48.0" width="532.0" height="350.0"/></clipPath>
+<g clip-path="url(#plotclip)"><path d="M102.18,343.92 L118.30,343.12 L134.42,342.36 L150.55,341.39 L166.67,340.15 L182.79,338.50 L198.91,336.27 L215.03,333.15 L231.15,328.60 L247.27,321.57 L263.39,309.84 L279.52,287.79 L295.64,237.17 L311.76,63.91 L327.88,382.09 L344.00,375.20 L360.12,369.54 L376.24,364.03 L392.36,358.81 L408.48,354.24 L424.61,350.46 L440.73,347.38 L456.85,344.82 L472.97,342.63 L489.09,340.68 L505.21,338.91 L521.33,337.25 L537.45,335.69 L553.58,334.20 L569.70,332.79 L585.82,331.45" fill="none" stroke="#1f77b4" stroke-width="1.80" stroke-linejoin="round"/></g>
+<line x1="624.0" y1="54.0" x2="644.0" y2="54.0" stroke="#1f77b4" stroke-width="2.4"/>
+<text x="650.0" y="58.0" font-size="11" fill='#333'>participation_ratio</text>
+</svg>

@@ -1,0 +1,249 @@
+//! `hack-the-brain`: a command-line laboratory for neural population geometry
+//! and dynamics.
+
+mod commands;
+mod common;
+
+use std::path::PathBuf;
+
+use anyhow::Result;
+use clap::{Parser, Subcommand};
+
+use common::{NetArgs, SimArgs};
+
+#[derive(Parser)]
+#[command(
+    name = "hack-the-brain",
+    version,
+    about = "Neural population manifold and dynamics laboratory (Wilson-Cowan networks)",
+    long_about = "Simulate, stabilize, bifurcate and reconstruct the geometry of low-dimensional \
+                  neural population activity. Every command writes a content-addressed, \
+                  reproducible experiment record alongside its figures."
+)]
+struct Cli {
+    #[command(subcommand)]
+    command: Commands,
+}
+
+#[derive(Subcommand)]
+enum Commands {
+    /// Integrate a network and write its trajectory and activity figures.
+    Simulate {
+        #[command(flatten)]
+        net: NetArgs,
+        #[command(flatten)]
+        sim: SimArgs,
+        #[arg(long, default_value = "results/simulate")]
+        out: PathBuf,
+    },
+    /// Find an equilibrium and report the Jacobian spectrum.
+    Stability {
+        #[command(flatten)]
+        net: NetArgs,
+        #[command(flatten)]
+        sim: SimArgs,
+        /// Time to settle before Newton iteration.
+        #[arg(long, default_value_t = 500.0)]
+        settle: f64,
+        #[arg(long, default_value = "results/stability")]
+        out: PathBuf,
+    },
+    /// Sweep a parameter and detect saddle-node / Hopf bifurcations.
+    Bifurcation {
+        #[command(flatten)]
+        net: NetArgs,
+        /// Parameter to sweep: p_e, p_i, w_ee, w_ei, w_ie, w_ii, long_range, tau_e, tau_i.
+        #[arg(long)]
+        param: String,
+        #[arg(long)]
+        min: f64,
+        #[arg(long)]
+        max: f64,
+        #[arg(long, default_value_t = 61)]
+        count: usize,
+        #[arg(long, default_value_t = 300.0)]
+        settle: f64,
+        #[arg(long, default_value = "results/bifurcation")]
+        out: PathBuf,
+    },
+    /// Estimate manifold dimensionality, local geometry and reconstruction error.
+    Manifold {
+        #[command(flatten)]
+        net: NetArgs,
+        #[command(flatten)]
+        sim: SimArgs,
+        #[arg(long, default_value_t = 200)]
+        trials: usize,
+        #[arg(long, default_value_t = 12)]
+        knn: usize,
+        /// Local tangent dimension; 0 estimates it from the participation ratio.
+        #[arg(long, default_value_t = 0)]
+        tangent_dim: usize,
+        /// Amplitude of the random spatial input patterns.
+        #[arg(long, default_value_t = 0.6)]
+        input_amplitude: f64,
+        #[arg(long, default_value = "results/manifold")]
+        out: PathBuf,
+    },
+    /// Apply a controlled pulse and quantify the response and recovery.
+    Perturb {
+        #[command(flatten)]
+        net: NetArgs,
+        #[command(flatten)]
+        sim: SimArgs,
+        #[arg(long, default_value_t = 30.0)]
+        onset: f64,
+        #[arg(long, default_value_t = 5.0)]
+        pulse: f64,
+        #[arg(long, default_value_t = 4.0)]
+        amplitude: f64,
+        /// Target population; omit to stimulate all populations.
+        #[arg(long)]
+        target: Option<usize>,
+        #[arg(long)]
+        inhibitory: bool,
+        #[arg(long)]
+        to_inhibitory: bool,
+        #[arg(long, default_value_t = 300.0)]
+        settle: f64,
+        #[arg(long, default_value_t = 200.0)]
+        record: f64,
+        #[arg(long, default_value = "results/perturbation")]
+        out: PathBuf,
+    },
+    /// One-at-a-time parameter sensitivity scan.
+    Sensitivity {
+        #[command(flatten)]
+        net: NetArgs,
+        #[command(flatten)]
+        sim: SimArgs,
+        /// Parameter to sweep: p_e, p_i, w_ee, w_ei, w_ie, w_ii, long_range, tau_e, tau_i.
+        #[arg(long)]
+        param: String,
+        #[arg(long)]
+        min: f64,
+        #[arg(long)]
+        max: f64,
+        #[arg(long, default_value_t = 31)]
+        count: usize,
+        #[arg(long, default_value = "results/sensitivity")]
+        out: PathBuf,
+    },
+    /// Compare manifold geometry across connectivity templates.
+    Compare {
+        #[arg(long, default_value_t = 6)]
+        n: usize,
+        #[arg(long, default_value_t = 42)]
+        seed: u64,
+        #[arg(long, default_value_t = 120.0)]
+        duration: f64,
+        #[arg(long, default_value_t = 80)]
+        trials: usize,
+        #[arg(long, default_value = "results/connectivity")]
+        out: PathBuf,
+    },
+    /// Run the curated reproducible experiment suite.
+    RunAll {
+        #[arg(long, default_value = "results")]
+        out: PathBuf,
+        #[arg(long, default_value_t = 42)]
+        seed: u64,
+    },
+}
+
+fn main() {
+    if let Err(err) = run() {
+        eprintln!("error: {err:#}");
+        std::process::exit(1);
+    }
+}
+
+fn run() -> Result<()> {
+    let cli = Cli::parse();
+    match cli.command {
+        Commands::Simulate { net, sim, out } => {
+            commands::simulate::run(&net, &sim, &out)?;
+        }
+        Commands::Stability {
+            net,
+            sim,
+            settle,
+            out,
+        } => {
+            commands::stability::run(&net, &sim, settle, &out)?;
+        }
+        Commands::Bifurcation {
+            net,
+            param,
+            min,
+            max,
+            count,
+            settle,
+            out,
+        } => {
+            commands::bifurcation::run(&net, &param, min, max, count, settle, &out)?;
+        }
+        Commands::Manifold {
+            net,
+            sim,
+            trials,
+            knn,
+            tangent_dim,
+            input_amplitude,
+            out,
+        } => {
+            commands::manifold::run(&net, &sim, trials, knn, tangent_dim, input_amplitude, &out)?;
+        }
+        Commands::Perturb {
+            net,
+            sim,
+            onset,
+            pulse,
+            amplitude,
+            target,
+            inhibitory,
+            to_inhibitory,
+            settle,
+            record,
+            out,
+        } => {
+            commands::perturb::run(
+                &net,
+                &sim,
+                onset,
+                pulse,
+                amplitude,
+                target,
+                inhibitory,
+                to_inhibitory,
+                settle,
+                record,
+                &out,
+            )?;
+        }
+        Commands::Sensitivity {
+            net,
+            sim,
+            param,
+            min,
+            max,
+            count,
+            out,
+        } => {
+            commands::sensitivity::run(&net, &sim, &param, min, max, count, &out)?;
+        }
+        Commands::Compare {
+            n,
+            seed,
+            duration,
+            trials,
+            out,
+        } => {
+            commands::compare::run(n, seed, duration, trials, &out)?;
+        }
+        Commands::RunAll { out, seed } => {
+            commands::run_all::run(&out, seed)?;
+        }
+    }
+    Ok(())
+}

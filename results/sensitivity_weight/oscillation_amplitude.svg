@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="344.0" y="26" text-anchor="middle" font-size="16" font-weight="600" fill='#222'>Sensitivity of oscillation_amplitude to w_ee</text>
+<text x="344.0" y="446.0" text-anchor="middle" font-size="13" fill='#333'>w_ee</text>
+<text x="18" y="223.0" text-anchor="middle" font-size="13" fill='#333' transform="rotate(-90 18 223.0)">oscillation_amplitude</text>
+<line x1="223.1" y1="48.0" x2="223.1" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="223.1" y1="398.0" x2="223.1" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="223.1" y="416.0" text-anchor="middle" font-size="11" fill='#333'>5</text>
+<line x1="424.6" y1="48.0" x2="424.6" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="424.6" y1="398.0" x2="424.6" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="424.6" y="416.0" text-anchor="middle" font-size="11" fill='#333'>10</text>
+<line x1="78.0" y1="382.1" x2="610.0" y2="382.1" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="382.1" x2="73.0" y2="382.1" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="386.1" text-anchor="end" font-size="11" fill='#333'>0</text>
+<line x1="78.0" y1="304.6" x2="610.0" y2="304.6" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="304.6" x2="73.0" y2="304.6" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="308.6" text-anchor="end" font-size="11" fill='#333'>1.0e-11</text>
+<line x1="78.0" y1="227.0" x2="610.0" y2="227.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="227.0" x2="73.0" y2="227.0" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="231.0" text-anchor="end" font-size="11" fill='#333'>2.0e-11</text>
+<line x1="78.0" y1="149.5" x2="610.0" y2="149.5" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="149.5" x2="73.0" y2="149.5" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="153.5" text-anchor="end" font-size="11" fill='#333'>3.0e-11</text>
+<line x1="78.0" y1="71.9" x2="610.0" y2="71.9" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="71.9" x2="73.0" y2="71.9" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="75.9" text-anchor="end" font-size="11" fill='#333'>4.0e-11</text>
+<rect x="78.0" y="48.0" width="532.0" height="350.0" fill="none" stroke='#555' stroke-width="1.2"/>
+<clipPath id="plotclip"><rect x="78.0" y="48.0" width="532.0" height="350.0"/></clipPath>
+<g clip-path="url(#plotclip)"><path d="M102.18,382.09 L118.30,382.09 L134.42,382.09 L150.55,382.09 L166.67,382.09 L182.79,382.09 L198.91,382.09 L215.03,382.09 L231.15,382.09 L247.27,382.09 L263.39,382.09 L279.52,382.09 L295.64,382.09 L311.76,382.09 L327.88,382.01 L344.00,63.91 L360.12,376.23 L376.24,382.07 L392.36,382.07 L408.48,382.09 L424.61,382.07 L440.73,382.08 L456.85,382.09 L472.97,382.09 L489.09,382.08 L505.21,382.08 L521.33,382.08 L537.45,382.08 L553.58,382.09 L569.70,382.08 L585.82,382.08" fill="none" stroke="#1f77b4" stroke-width="1.80" stroke-linejoin="round"/></g>
+<line x1="624.0" y1="54.0" x2="644.0" y2="54.0" stroke="#1f77b4" stroke-width="2.4"/>
+<text x="650.0" y="58.0" font-size="11" fill='#333'>oscillation_amplitude</text>
+</svg>

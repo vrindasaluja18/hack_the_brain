@@ -1,0 +1,41 @@
+{
+  "equilibria": [
+    {
+      "kind": "stable_node",
+      "max_real": -0.5038048507954029,
+      "residual": 1.0004064536501918e-10,
+      "stable": true,
+      "state": [
+        0.0072600688395784525,
+        0.00007498329012253552
+      ]
+    }
+  ],
+  "equilibrium": [
+    0.007260068948002341,
+    0.00007498331590938269
+  ],
+  "report": {
+    "eigenvalues_im": [
+      0.0,
+      0.0
+    ],
+    "eigenvalues_re": [
+      -0.5038048508041396,
+      -0.8744599385831832
+    ],
+    "kind": "stable_node",
+    "max_real": -0.5038048508041396,
+    "residual": 3.4696619460770683e-17,
+    "slow_mode_period": null,
+    "spectral_radius": 0.8744599385831832,
+    "stable": true,
+    "stable_dim": 2,
+    "state": [
+      0.007260068948002341,
+      0.00007498331590938269
+    ],
+    "unstable_dim": 0
+  },
+  "settle_time": 500.0
+}

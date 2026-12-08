@@ -1,0 +1,37 @@
+{
+  "id": "c7c838045f0b9a518fd0d6b05695c952184d0efa60f02aea2e4f33ef45be108b",
+  "name": "sensitivity",
+  "created_unix": 1796712475,
+  "seed": 42,
+  "crate_version": "0.1.0",
+  "config": {
+    "a_e": 1.3,
+    "a_i": 2.0,
+    "density": 0.5,
+    "kind": "ring",
+    "long_range": 2.0,
+    "n": 6,
+    "p_e": 1.2,
+    "p_i": 0.0,
+    "random_seed": 42,
+    "ring_sigma": 1.5,
+    "target_spectral_radius": null,
+    "tau_e": 1.0,
+    "tau_i": 2.0,
+    "theta_e": 4.0,
+    "theta_i": 3.7,
+    "w_ee": 6.0,
+    "w_ei": 8.0,
+    "w_ie": 6.0,
+    "w_ii": 2.0
+  },
+  "metrics": {
+    "max_real_slope": -0.03350443762996445,
+    "mean_e_max": 0.4984912353473598,
+    "mean_e_min": 0.02607968288301454,
+    "mean_e_slope": 0.056633565613766486,
+    "n_points": 31.0,
+    "stable_fraction": 1.0
+  },
+  "notes": []
+}
