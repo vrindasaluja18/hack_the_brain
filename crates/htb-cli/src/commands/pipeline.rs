@@ -10,7 +10,8 @@ use anyhow::{bail, Context, Result};
 use htb_core::dynamics::prediction_curve;
 use htb_core::{
     analyze_context, compare_contexts, prepare, write_html_index, write_svg, ContextAnalysis,
-    ContextComparison, Dataset, Plot, PreparedDataset, PreprocessConfig, PALETTE,
+    ContextComparison, Dataset, Plot, PreparedDataset, PreprocessConfig, TopologyValueReport,
+    PALETTE,
 };
 use serde::Serialize;
 use serde_json::json;
@@ -25,6 +26,7 @@ pub struct Options {
     pub zscore: bool,
     pub test_every: usize,
     pub horizon: usize,
+    pub evidence_level: String,
 }
 
 impl Default for Options {
@@ -36,6 +38,7 @@ impl Default for Options {
             zscore: true,
             test_every: 5,
             horizon: 20,
+            evidence_level: "unspecified".into(),
         }
     }
 }
@@ -68,9 +71,11 @@ struct DatasetSummary {
 #[derive(Serialize)]
 struct PipelineJson<'a> {
     dataset: DatasetSummary,
+    evidence_level: &'a str,
     preprocess: &'a PreprocessConfig,
     contexts: &'a [ContextAnalysis],
     comparisons: &'a [ContextComparison],
+    topology_value: &'a TopologyValueReport,
 }
 
 pub fn run(input: &Path, out: &Path, opts: &Options) -> Result<()> {
@@ -120,11 +125,14 @@ pub fn run(input: &Path, out: &Path, opts: &Options) -> Result<()> {
         n_test,
         contexts: prep.contexts.clone(),
     };
+    let topology_value = htb_core::context::topology_incremental_value(&prep, &analyses);
     let payload = PipelineJson {
         dataset: summary,
+        evidence_level: &opts.evidence_level,
         preprocess: &config,
         contexts: &analyses,
         comparisons: &comparisons,
+        topology_value: &topology_value,
     };
     fs::write(
         out.join("pipeline.json"),
@@ -155,6 +163,9 @@ pub fn run(input: &Path, out: &Path, opts: &Options) -> Result<()> {
             a.topology.null_max_h1_lifetime,
         );
         metrics.insert(format!("{p}.max_real"), a.dynamics.stability.max_real);
+        metrics.insert(format!("{p}.nonnormality"), a.nonnormality);
+        metrics.insert(format!("{p}.transient_gain"), a.transient_gain);
+        metrics.insert(format!("{p}.resolvent_peak"), a.resolvent_peak);
         metrics.insert(format!("{p}.r2"), a.dynamics.metrics.r2);
         metrics.insert(
             format!("{p}.multi_step_rmse"),
@@ -164,25 +175,64 @@ pub fn run(input: &Path, out: &Path, opts: &Options) -> Result<()> {
     for c in &comparisons {
         let p = format!("{}__{}", c.a, c.b);
         metrics.insert(format!("{p}.geometry_similarity"), c.geometry_similarity);
+        metrics.insert(
+            format!("{p}.eigenvalue_similarity"),
+            c.eigenvalue_similarity,
+        );
+        metrics.insert(
+            format!("{p}.vector_field_similarity"),
+            c.vector_field_similarity,
+        );
         metrics.insert(format!("{p}.dynamics_similarity"), c.dynamics_similarity);
+        metrics.insert(
+            format!("{p}.dimension_match"),
+            if c.dimension_match { 1.0 } else { 0.0 },
+        );
         metrics.insert(
             format!("{p}.mean_principal_angle"),
             c.mean_principal_angle_deg,
         );
     }
+    metrics.insert(
+        "topology_value.r2_geometry".into(),
+        topology_value.r2_geometry,
+    );
+    metrics.insert(
+        "topology_value.r2_geometry_topology".into(),
+        topology_value.r2_geometry_topology,
+    );
+    metrics.insert("topology_value.delta_r2".into(), topology_value.delta_r2);
+    metrics.insert(
+        "topology_value.h1_target_correlation".into(),
+        topology_value.h1_target_correlation,
+    );
+    metrics.insert(
+        "topology_value.h1_beats_null_fraction".into(),
+        topology_value.h1_beats_null_fraction,
+    );
     let record = write_record(
         out,
         "state_space_pipeline",
         opts.seed,
         json!({
             "input": input.display().to_string(),
+            "evidence_level": opts.evidence_level,
             "preprocess": config,
             "contexts": prep.contexts,
         }),
         metrics,
     )?;
 
-    write_report(out, input, &prep, &analyses, &comparisons, &record.id)?;
+    write_report(
+        out,
+        input,
+        &prep,
+        &analyses,
+        &comparisons,
+        &topology_value,
+        &opts.evidence_level,
+        &record.id,
+    )?;
     write_figures(out, &analyses, opts.horizon)?;
 
     println!("wrote {}", out.join("pipeline.json").display());
@@ -198,12 +248,15 @@ pub fn run(input: &Path, out: &Path, opts: &Options) -> Result<()> {
     Ok(())
 }
 
+#[allow(clippy::too_many_arguments)]
 fn write_report(
     out: &Path,
     input: &Path,
     prep: &PreparedDataset,
     analyses: &[ContextAnalysis],
     comparisons: &[ContextComparison],
+    topology_value: &TopologyValueReport,
+    evidence_level: &str,
     record_id: &str,
 ) -> Result<()> {
     let mut md = String::new();
@@ -224,6 +277,7 @@ fn write_report(
             .count(),
         prep.bin_size * 1000.0
     );
+    let _ = writeln!(md, "**Evidence level:** `{evidence_level}`. This label is metadata, not evidence; see `docs/EVIDENCE.md` for the ladder.\n");
     let _ = writeln!(
         md,
         "Preprocessing: Gaussian smoothing sigma = {:.2} bins, sqrt = {}, z-score = {}, test every {} trials. Record `{}`.\n",
@@ -237,9 +291,9 @@ fn write_report(
     let _ = writeln!(md, "## Per-context geometry, topology and dynamics\n");
     let _ = writeln!(
         md,
-        "| context | train/test | latent dim | participation ratio | dim90 | recon RMSE (k=2) | H1 lifetime | null H1 | max Re(lambda) | prediction R2 |"
+        "| context | train/test | latent dim | participation ratio | dim90 | recon RMSE (k=2) | H1 lifetime | null H1 | max Re(lambda) | non-normality | transient gain | prediction R2 |"
     );
-    let _ = writeln!(md, "|---|---|---|---|---|---|---|---|---|---|");
+    let _ = writeln!(md, "|---|---|---|---|---|---|---|---|---|---|---|---|");
     for a in analyses {
         let recon = a
             .geometry
@@ -250,7 +304,7 @@ fn write_report(
             .unwrap_or(f64::NAN);
         let _ = writeln!(
             md,
-            "| {} | {}/{} | {} | {} | {} | {} | {} | {} | {} | {} |",
+            "| {} | {}/{} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} |",
             a.context,
             a.n_train,
             a.n_test,
@@ -261,6 +315,8 @@ fn write_report(
             f(a.topology.max_h1_lifetime, 3),
             f(a.topology.null_max_h1_lifetime, 3),
             f(a.dynamics.stability.max_real, 3),
+            f(a.nonnormality, 3),
+            f(a.transient_gain, 3),
             f(a.dynamics.metrics.r2, 3)
         );
     }
@@ -274,18 +330,21 @@ fn write_report(
     } else {
         let _ = writeln!(
             md,
-            "| A | B | principal angle (deg) | geometry similarity | dynamics similarity | verdict |"
+            "| A | B | principal angle (deg) | geometry similarity | eigenvalue similarity | vector-field similarity | composite dynamics | dim match | verdict |"
         );
-        let _ = writeln!(md, "|---|---|---|---|---|---|");
+        let _ = writeln!(md, "|---|---|---|---|---|---|---|---|---|");
         for c in comparisons {
             let _ = writeln!(
                 md,
-                "| {} | {} | {} | {} | {} | {} |",
+                "| {} | {} | {} | {} | {} | {} | {} | {} | {} |",
                 c.a,
                 c.b,
                 f(c.mean_principal_angle_deg, 2),
                 f(c.geometry_similarity, 3),
+                f(c.eigenvalue_similarity, 3),
+                f(c.vector_field_similarity, 3),
                 f(c.dynamics_similarity, 3),
+                if c.dimension_match { "yes" } else { "no" },
                 c.verdict
             );
         }
@@ -310,9 +369,37 @@ fn write_report(
     }
     let _ = writeln!(
         md,
-        "The geometry similarity combines PCA subspace angles and the explained-variance spectrum. The dynamics similarity compares fitted linear eigenvalues. Neither is a causal test.\n"
+        "The geometry similarity combines PCA subspace angles and the explained-variance spectrum. The composite dynamics similarity is `0.4 * eigenvalue similarity + 0.6 * vector-field similarity`; the vector field is compared after an orthogonal Procrustes alignment of the two PCA frames. A `dim match` of `no` forces the dynamics verdict to differ, because a vector field on a lower-dimensional manifold is not the same object. Non-normality and transient gain are reported because similar eigenvalues can hide different eigenvectors and different transient responses. Neither is a causal test.\n"
     );
 
+    let _ = writeln!(md, "\n## Does topology earn its place?\n");
+    let _ = writeln!(
+        md,
+        "Leave-one-trial-out test: can H1 lifetime predict the context model's one-step error beyond participation ratio and dim90?\n"
+    );
+    let _ = writeln!(md, "- Trials: {}", topology_value.n_trials);
+    let _ = writeln!(
+        md,
+        "- R2, geometry only: {}",
+        f(topology_value.r2_geometry, 3)
+    );
+    let _ = writeln!(
+        md,
+        "- R2, geometry + topology: {}",
+        f(topology_value.r2_geometry_topology, 3)
+    );
+    let _ = writeln!(md, "- Delta R2: {}", f(topology_value.delta_r2, 3));
+    let _ = writeln!(
+        md,
+        "- H1-target correlation: {}",
+        f(topology_value.h1_target_correlation, 3)
+    );
+    let _ = writeln!(
+        md,
+        "- Contexts whose H1 exceeds the shuffled null: {}",
+        f(topology_value.h1_beats_null_fraction, 2)
+    );
+    let _ = writeln!(md, "\n{}\n", topology_value.note);
     let _ = writeln!(md, "\n## What would falsify the result\n");
     let _ = writeln!(
         md,

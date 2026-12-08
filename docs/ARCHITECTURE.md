@@ -68,7 +68,28 @@ t1,0.005,baseline,1,3,0
 trial/neuron combinations in long form are filled with zero. Wide-form columns
 other than `trial`, `time` and `context` are treated as neurons.
 
-## 2. Reconstruction
+## 2. Observation model `H`
+
+Simulated excitatory/inhibitory activity is not a recording. The bridge is an
+explicit observation model (`observation.rs`):
+
+```
+x_sim(t)  --R-->  rate(t) = baseline + gain * R x_sim(t)  --Poisson-->  counts(t)
+```
+
+`R` is a non-negative readout matrix. If the number of observed channels equals
+the number of network states, `R` is the identity; otherwise each row is a
+normalised non-negative random projection. The default observation adds a
+baseline rate, multiplicative rate noise and Poisson spike counts in bins of
+`bin_size`. The output is a `Dataset` with the same contract as a real recording,
+so the same preprocessing and analysis code runs on both.
+
+`simulate_observed_dataset` also retains ground truth: the network's spectral
+radius, the Jacobian eigenvalues at the tail mean, and the PCA dimension of the
+simulated state cloud. That truth is what the model-to-data command compares
+against.
+
+## 3. Reconstruction
 
 `data::prepare` applies, in order:
 
@@ -83,7 +104,7 @@ Splitting is **by trial**, per context: every `test_every`-th trial is held out.
 No time bin from a test trial is used to fit the PCA, the null model or the
 dynamics. This is the minimum defence against optimistic geometry estimates.
 
-## 3. Geometry engine (`geometry.rs`)
+## 4. Geometry engine (`geometry.rs`)
 
 Given a training matrix `X` (`samples x neurons`):
 
@@ -105,7 +126,7 @@ Given a training matrix `X` (`samples x neurons`):
   geodesics, classical MDS). These are descriptive; the PCA subspace remains
   the reference for comparisons.
 
-## 4. Topology engine (`topology.rs`)
+## 5. Topology engine (`topology.rs`)
 
 The implementation is a compact Vietoris-Rips persistence routine:
 
@@ -127,7 +148,15 @@ The point cloud is subsampled to at most 48 points by default. This keeps the
 triangle enumeration (`C(n,3)`) and the reduction small enough to run inside a
 test, at the cost of resolution.
 
-## 5. Dynamics engine (`dynamics.rs`)
+Topology has to earn its place. `topology_incremental_value` runs a
+leave-one-trial-out test: can H1 lifetime predict the context model's one-step
+error beyond participation ratio and dim90? The report states the geometry-only
+R2, the geometry+topology R2, the difference, the H1-target correlation, and
+the fraction of contexts whose H1 exceeds its shuffled null. A positive delta is
+evidence that the topology channel adds predictive information; a negative
+delta is reported as such.
+
+## 6. Dynamics engine (`dynamics.rs`)
 
 Two model families are implemented.
 
@@ -166,7 +195,23 @@ dynamics are polynomial.
 - `prediction_curve` returns RMSE as a function of horizon for the report.
 - `stability` returns eigenvalues, `max Re`, spectral radius and a stable flag.
 
-## 6. Context engine (`context.rs`)
+### Beyond eigenvalues
+
+Similar eigenvalues do not imply similar vector fields. `dynamics.rs` therefore
+also computes:
+
+- **Non-normality** `||A A^T - A^T A||_F / ||A||_F^2`. Large values mean
+  eigenvectors are far from orthogonal and transients can grow even when all
+  eigenvalues are stable.
+- **Transient gain** `max_t ||exp(A t)||_2`, via a scaling-and-squaring matrix
+  exponential.
+- **Resolvent peak** `max_w ||(i w I - A)^{-1}||_2`, a cheap pseudospectral
+  proxy.
+- **Vector-field similarity** on random states, after an orthogonal Procrustes
+  alignment of the two PCA frames. It combines direction (cosine) and magnitude
+  agreement, so two rotations at different speeds are not treated as identical.
+
+## 7. Context engine (`context.rs`)
 
 Each context is fitted independently: PCA, geometry, topology and linear
 dynamics. Two contexts are then compared:
@@ -175,7 +220,12 @@ dynamics. Two contexts are then compared:
   combined with an L1 similarity of the explained-variance spectra.
 - **Dynamics**: for every eigenvalue of context A, the distance to the nearest
   eigenvalue of context B in the complex plane, normalised by the eigenvalue
-  scale and mapped through `exp(-2 d)`.
+  scale and mapped through `exp(-2 d)`. This is the eigenvalue similarity.
+  The report also gives a vector-field similarity after Procrustes alignment and
+  a composite `0.4 * eigenvalue + 0.6 * vector-field`. The composite is what the
+  verdict uses; the components are always reported. A mismatch in selected
+  latent dimension forces the dynamics verdict to "different", because a vector
+  field on a 1-D manifold is not the same object as one on a 2-D manifold.
 - **Verdict**: a 2x2 decision:
 
 | geometry similarity | dynamics similarity | verdict |
@@ -190,7 +240,7 @@ constants; they are a reporting convention that makes the comparison legible.
 The report always shows the underlying similarities, so a reader can disagree
 with the verdict without re-running the analysis.
 
-## 7. Outputs
+## 8. Outputs
 
 `hack-the-brain pipeline --input data.json --out results/pipeline` writes:
 
@@ -209,9 +259,42 @@ eigenvalues.svg   fitted eigenvalues in the complex plane
 The record id hashes the input path, preprocessing configuration, contexts and
 metrics, so changing the data or the analysis changes the id.
 
-## 8. Scientific protocol
+`hack-the-brain model-to-data --out results/model_to_data` writes:
 
-The pipeline is designed to make the following failure modes visible:
+```
+model_to_data.json   truth, simulated/observed analyses, recovery rows, comparisons
+record.json          content-addressed record
+report.md            observation model, truth-vs-recovered, observed-vs-simulated
+index.html           browsable figure page
+recovery.svg         true vs recovered max Re(lambda)
+model_comparison.svg observed vs simulated geometry/dynamics (when --observed)
+```
+
+## 9. Model-to-data bridge
+
+`hack-the-brain model-to-data` connects the simulator to the pipeline:
+
+1. Simulate a Wilson-Cowan network in one or more parameter contexts.
+2. Pass the states through `H` (readout + Poisson observation).
+3. Run the same reconstruction, geometry, topology and dynamics pipeline.
+4. Compare the recovered quantities with the simulator's ground truth.
+5. With `--observed <csv|json>`, run the same analysis on a recording and
+   compare `Y_observed` with `H(X_simulated)` context by context.
+
+The report is explicit about what it establishes. Without `--observed` it is a
+ground-truth recovery test, not a biological result. With `--observed` it is a
+model-to-data comparison, but the parameter-to-context mapping is an evaluation
+choice, not a fit. For a limit-cycle regime, the equilibrium Jacobian is not the
+right ground truth; the report says so and the linear fit should not be expected
+to match it.
+
+## 10. Scientific protocol
+
+The pipeline is designed to make the following failure modes visible. The
+evidence ladder in [`docs/EVIDENCE.md`](EVIDENCE.md) separates unit tests,
+synthetic controls, model-to-data recovery, real recordings, held-out
+experiments and perturbation validation; do not read one level as another.
+
 
 1. **Preprocessing sensitivity.** Re-run with different bin widths, smoothing
    and `test_every`. A verdict that flips is not a result.
@@ -232,7 +315,7 @@ one-dimensional. The expected verdict is "same geometry, different dynamics"
 for the two rings. If the pipeline cannot recover that, it should not be
 trusted on real data.
 
-## 9. Limitations
+## 11. Limitations
 
 - PCA is linear. A curved manifold can be low-dimensional but not well described
   by a linear subspace. Diffusion maps and Isomap are provided as diagnostics,
@@ -246,7 +329,7 @@ trusted on real data.
   prioritises which follow-up experiment (perturbation, optogenetics, decoding)
   is worth doing.
 
-## 10. Converting NLB data
+## 12. Converting NLB data
 
 `scripts/nlb_area2bump_to_csv.py` converts an NWB file from the Neural Latents
 Benchmark (for example `area2_bump_train.nwb`) into the long CSV format:

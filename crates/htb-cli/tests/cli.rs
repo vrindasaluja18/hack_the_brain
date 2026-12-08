@@ -123,3 +123,55 @@ fn demo_and_pipeline_report_a_geometry_dynamics_dissociation() {
 
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn model_to_data_recovers_the_simulated_dimension() {
+    let out = scratch("model-to-data");
+    let _ = std::fs::remove_dir_all(&out);
+    let status = Command::new(bin())
+        .args([
+            "model-to-data",
+            "--preset",
+            "classic",
+            "--param",
+            "p_e",
+            "--context-values",
+            "1.5,2.5",
+            "--trials",
+            "4",
+            "--steps",
+            "60",
+            "--out",
+        ])
+        .arg(&out)
+        .status()
+        .expect("failed to run model-to-data");
+    assert!(status.success());
+
+    for file in [
+        "model_to_data.json",
+        "record.json",
+        "report.md",
+        "index.html",
+        "recovery.svg",
+    ] {
+        assert!(out.join(file).exists(), "missing {file}");
+    }
+    let text = std::fs::read_to_string(out.join("model_to_data.json")).unwrap();
+    let doc: serde_json::Value = serde_json::from_str(&text).unwrap();
+    let recovery = doc["recovery"].as_array().unwrap();
+    assert_eq!(recovery.len(), 2);
+    for row in recovery {
+        let true_dim = row["true_dim90"].as_f64().unwrap();
+        let selected = row["recovered_latent_dim"].as_f64().unwrap();
+        assert!(
+            (true_dim - selected).abs() <= 1.0,
+            "true {true_dim}, selected {selected}"
+        );
+    }
+    let report = std::fs::read_to_string(out.join("report.md")).unwrap();
+    assert!(report.contains("Ground truth vs recovered"));
+    assert!(report.contains("Observation model H"));
+
+    let _ = std::fs::remove_dir_all(&out);
+}

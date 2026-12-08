@@ -178,6 +178,43 @@ enum Commands {
         test_every: usize,
         #[arg(long, default_value_t = 20)]
         horizon: usize,
+        /// Evidence label: unspecified, synthetic, model-simulated, real-recording.
+        #[arg(long, default_value = "unspecified")]
+        evidence_level: String,
+    },
+    /// Simulate a network, observe it through H, and compare with data.
+    ModelToData {
+        #[command(flatten)]
+        net: NetArgs,
+        /// Context parameter to sweep: p_e, p_i, w_ee, w_ei, w_ie, w_ii, long_range, tau_e, tau_i.
+        #[arg(long, default_value = "p_e")]
+        param: String,
+        /// Comma-separated values, one per context; default 0.8,1.2.
+        #[arg(long)]
+        context_values: Option<String>,
+        #[arg(long, default_value_t = 8)]
+        trials: usize,
+        #[arg(long, default_value_t = 120)]
+        steps: usize,
+        #[arg(long, default_value_t = 50.0)]
+        bin_ms: f64,
+        /// Observed channels; 0 means one per network state.
+        #[arg(long, default_value_t = 0)]
+        n_observed: usize,
+        /// Optional real recording in JSON or long/wide CSV.
+        #[arg(long)]
+        observed: Option<PathBuf>,
+        #[arg(long, default_value_t = 15)]
+        horizon: usize,
+        #[arg(long, default_value_t = 1.5)]
+        smooth: f64,
+        #[arg(long, default_value_t = 5)]
+        test_every: usize,
+        /// Evidence label: model-simulated, model-vs-observed, real-recording.
+        #[arg(long)]
+        evidence_level: Option<String>,
+        #[arg(long, default_value = "results/model_to_data")]
+        out: PathBuf,
     },
     /// Run the curated reproducible experiment suite.
     RunAll {
@@ -297,6 +334,7 @@ fn run() -> Result<()> {
             no_zscore,
             test_every,
             horizon,
+            evidence_level,
         } => {
             let opts = commands::pipeline::Options {
                 seed,
@@ -305,8 +343,41 @@ fn run() -> Result<()> {
                 zscore: !no_zscore,
                 test_every: if test_every == 0 { 5 } else { test_every },
                 horizon,
+                evidence_level,
             };
             commands::pipeline::run(&input, &out, &opts)?;
+        }
+        Commands::ModelToData {
+            net,
+            param,
+            context_values,
+            trials,
+            steps,
+            bin_ms,
+            n_observed,
+            observed,
+            horizon,
+            smooth,
+            test_every,
+            evidence_level,
+            out,
+        } => {
+            let opts = commands::model_to_data::Options {
+                seed: net.seed,
+                param,
+                context_values,
+                trials,
+                steps,
+                bin_ms,
+                n_observed,
+                observed,
+                horizon,
+                smooth,
+                test_every,
+                evidence_level,
+                out,
+            };
+            commands::model_to_data::run(&net, &opts)?;
         }
         Commands::RunAll { out, seed } => {
             commands::run_all::run(&out, seed)?;

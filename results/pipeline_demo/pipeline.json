@@ -11,6 +11,7 @@
       "ring_slow"
     ]
   },
+  "evidence_level": "synthetic",
   "preprocess": {
     "smooth_sigma_bins": 1.5,
     "sqrt": true,
@@ -8679,7 +8680,10 @@
           "r2": 0.07663890268556839,
           "horizon": 20
         }
-      }
+      },
+      "nonnormality": 0.0,
+      "transient_gain": 1.0,
+      "resolvent_peak": 5.750386812567965
     },
     {
       "context": "ring_fast",
@@ -17369,7 +17373,10 @@
           "r2": 0.8483749084634795,
           "horizon": 20
         }
-      }
+      },
+      "nonnormality": 0.4327983491186479,
+      "transient_gain": 1.0045843948654158,
+      "resolvent_peak": 3.899160239493637
     },
     {
       "context": "ring_slow",
@@ -26059,7 +26066,10 @@
           "r2": 0.49152826644105185,
           "horizon": 20
         }
-      }
+      },
+      "nonnormality": 0.31727501649453144,
+      "transient_gain": 1.0,
+      "resolvent_peak": 5.452407327944965
     }
   ],
   "comparisons": [
@@ -26075,7 +26085,14 @@
       "spectrum_similarity": 0.8661466696132719,
       "geometry_similarity": 0.49411629345223457,
       "eigenvalue_distance": 1.5182393473074614,
-      "dynamics_similarity": 0.04800362766312332,
+      "eigenvalue_similarity": 0.04800362766312332,
+      "vector_field_similarity": 0.8252360530357019,
+      "dynamics_similarity": 0.5143430828866704,
+      "dimension_match": false,
+      "nonnormality_a": 0.0,
+      "nonnormality_b": 0.4327983491186479,
+      "transient_gain_a": 1.0,
+      "transient_gain_b": 1.0045843948654158,
       "verdict": "different geometry, different dynamics"
     },
     {
@@ -26090,7 +26107,14 @@
       "spectrum_similarity": 0.8652113402821457,
       "geometry_similarity": 0.5588898804022414,
       "eigenvalue_distance": 0.5402255064044711,
-      "dynamics_similarity": 0.3394423982468185,
+      "eigenvalue_similarity": 0.3394423982468185,
+      "vector_field_similarity": 0.8460636055489223,
+      "dynamics_similarity": 0.6434151226280809,
+      "dimension_match": false,
+      "nonnormality_a": 0.0,
+      "nonnormality_b": 0.31727501649453144,
+      "transient_gain_a": 1.0,
+      "transient_gain_b": 1.0,
       "verdict": "different geometry, different dynamics"
     },
     {
@@ -26106,8 +26130,24 @@
       "spectrum_similarity": 0.9800084321608254,
       "geometry_similarity": 0.9587766217000335,
       "eigenvalue_distance": 0.41036072029452636,
-      "dynamics_similarity": 0.440114023823345,
+      "eigenvalue_similarity": 0.440114023823345,
+      "vector_field_similarity": 0.5328989542881372,
+      "dynamics_similarity": 0.4957849821022203,
+      "dimension_match": true,
+      "nonnormality_a": 0.4327983491186479,
+      "nonnormality_b": 0.31727501649453144,
+      "transient_gain_a": 1.0045843948654158,
+      "transient_gain_b": 1.0,
       "verdict": "same geometry, different dynamics"
     }
-  ]
+  ],
+  "topology_value": {
+    "n_trials": 30,
+    "r2_geometry": 0.25745041851777106,
+    "r2_geometry_topology": 0.21746232538826138,
+    "delta_r2": -0.03998809312950968,
+    "h1_target_correlation": -0.5484043097979405,
+    "h1_beats_null_fraction": 0.6666666666666666,
+    "note": "Topology did not add predictive information beyond PCA geometry in this dataset; treat it as descriptive, not independent evidence."
+  }
 }

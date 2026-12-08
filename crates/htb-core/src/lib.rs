@@ -24,6 +24,7 @@ pub mod geometry;
 pub mod integrate;
 pub mod manifold;
 pub mod network;
+pub mod observation;
 pub mod sigmoid;
 pub mod stability;
 pub mod stats;
@@ -40,7 +41,8 @@ pub use bifurcation::{
     BifurcationType, Parameter,
 };
 pub use context::{
-    analyze_context, compare as compare_contexts, ContextAnalysis, ContextComparison,
+    analyze_context, compare as compare_contexts, topology_incremental_value, ContextAnalysis,
+    ContextComparison, TopologyValueReport,
 };
 pub use data::{
     prepare, synthetic_demo, Dataset, PreparedDataset, PreparedTrial, PreprocessConfig, Split,
@@ -48,7 +50,7 @@ pub use data::{
 };
 pub use dynamics::{
     evaluate as evaluate_dynamics, fit_linear, fit_sindy, rollout, stability as dynamics_stability,
-    DynamicsModel, DynamicsReport, LinearModel, PredictionMetrics, SindyModel,
+    DynamicsModel, DynamicsReport, Eigenvalue, LinearModel, PredictionMetrics, SindyModel,
     StabilityReport as DynamicsStabilityReport,
 };
 pub use equilibrium::{find_equilibria, newton, Equilibrium};
@@ -64,6 +66,10 @@ pub use manifold::{
 };
 pub use network::{
     complex_eigenvalues, spectral_radius, ConnectivityMetrics, Network, NetworkConfig, NetworkKind,
+};
+pub use observation::{
+    observe_trajectory, simulate_observed_dataset, ModelContext, ObservationConfig,
+    ObservationTruth, Readout,
 };
 pub use stability::{
     analyze, eigenspace_basis, stable_subspace, unstable_subspace, StabilityReport,

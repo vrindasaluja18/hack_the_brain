@@ -1,0 +1,71 @@
+{
+  "id": "6107fd50061b4b0b1acec08f13954071f86048eaaf576459c22da2ebc2fcbba7",
+  "name": "model_to_data",
+  "created_unix": 1796729411,
+  "seed": 42,
+  "crate_version": "0.1.0",
+  "config": {
+    "contexts": [
+      {
+        "name": "p_e_1.50",
+        "value": 1.5
+      },
+      {
+        "name": "p_e_2.50",
+        "value": 2.5
+      }
+    ],
+    "evidence_level": "model-simulated",
+    "network": {
+      "a_e": 1.3,
+      "a_i": 2.0,
+      "density": 0.5,
+      "kind": "single_column",
+      "long_range": 0.0,
+      "n": 1,
+      "p_e": 2.0,
+      "p_i": 0.0,
+      "random_seed": 42,
+      "ring_sigma": 1.5,
+      "target_spectral_radius": null,
+      "tau_e": 1.0,
+      "tau_i": 2.0,
+      "theta_e": 4.0,
+      "theta_i": 3.7,
+      "w_ee": 16.0,
+      "w_ei": 12.0,
+      "w_ie": 15.0,
+      "w_ii": 3.0
+    },
+    "observation": {
+      "baseline_hz": 2.0,
+      "bin_size": 0.05,
+      "gain_hz": 100.0,
+      "n_observed": 0,
+      "poisson": true,
+      "rate_noise": 0.05,
+      "readout_seed": 24263
+    },
+    "observed": null,
+    "parameter": "p_e"
+  },
+  "metrics": {
+    "recovery.p_e_1.50.dim_error": 0.0,
+    "recovery.p_e_1.50.eigenvalue_distance": 0.5340222740001803,
+    "recovery.p_e_1.50.max_real_error": 2.02270813435904,
+    "recovery.p_e_1.50.prediction_r2": 0.2686586360562834,
+    "recovery.p_e_1.50.recovered_max_real": -0.8334792113343201,
+    "recovery.p_e_1.50.selected_dim": 2.0,
+    "recovery.p_e_1.50.true_dim90": 2.0,
+    "recovery.p_e_1.50.true_max_real": 1.1892289230247197,
+    "recovery.p_e_2.50.dim_error": 0.0,
+    "recovery.p_e_2.50.eigenvalue_distance": 0.6947239144136952,
+    "recovery.p_e_2.50.max_real_error": 1.4266594411227076,
+    "recovery.p_e_2.50.prediction_r2": 0.348349155965871,
+    "recovery.p_e_2.50.recovered_max_real": -0.908584891045097,
+    "recovery.p_e_2.50.selected_dim": 2.0,
+    "recovery.p_e_2.50.true_dim90": 2.0,
+    "recovery.p_e_2.50.true_max_real": 0.5180745500776106
+  },
+  "notes": []
+}

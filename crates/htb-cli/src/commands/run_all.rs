@@ -6,7 +6,8 @@ use anyhow::Result;
 use htb_core::{write_html_index, ExperimentRecord, RunManifest};
 
 use crate::commands::{
-    bifurcation, compare, demo, manifold, perturb, pipeline, sensitivity, simulate, stability,
+    bifurcation, compare, demo, manifold, model_to_data, perturb, pipeline, sensitivity, simulate,
+    stability,
 };
 use crate::common::{NetArgs, SimArgs};
 
@@ -422,6 +423,7 @@ pub fn run(out: &Path, seed: u64) -> Result<()> {
         zscore: true,
         test_every: 5,
         horizon: 20,
+        evidence_level: "synthetic".into(),
     };
     pipeline::run(&demo_dir.join("dataset.json"), &demo_dir, &pipe_opts)?;
     let _ = fs::remove_file(demo_dir.join("dataset.csv"));
@@ -460,8 +462,40 @@ pub fn run(out: &Path, seed: u64) -> Result<()> {
         ring_verdict,
     ));
 
-    // 10. Testable predictions, derived from the measurements above.
-    summary.push_str("## 10. Testable predictions\n\n");
+    // 10. Model-to-data bridge: simulate, observe through H, recover.
+    let m2d_dir = out.join("model_to_data");
+    let m2d_opts = model_to_data::Options {
+        seed,
+        param: "p_e".into(),
+        context_values: Some("1.5,2.5".into()),
+        trials: 6,
+        steps: 100,
+        bin_ms: 50.0,
+        n_observed: 0,
+        observed: None,
+        horizon: 15,
+        smooth: 1.5,
+        test_every: 5,
+        evidence_level: Some("model-simulated".into()),
+        out: m2d_dir.clone(),
+    };
+    model_to_data::run(&NetArgs::from_preset("classic", Some(1), seed), &m2d_opts)?;
+    let m2d = add_record(&mut manifest, &m2d_dir, "model_to_data")?;
+    sections.push((
+        "10. Model-to-data bridge".into(),
+        vec!["model_to_data/recovery.svg".into()],
+    ));
+    summary.push_str("## 10. Model-to-data bridge\n\n");
+    summary.push_str(&format!(
+        "The classic Wilson-Cowan column was simulated at `P_E = 1.5` and `2.5`, observed through a Poisson readout, and analysed by the same pipeline. True latent dimension was 2 in both contexts; the selected dimension was {} and {}; max-Re errors were {:.3} and {:.3}. The recovered linear model is stable while the equilibrium Jacobian is unstable because the trajectory is a limit cycle: a linear fit around a cycle is not the equilibrium linearisation. Full report: `model_to_data/report.md`.\n\n",
+        fmt(m(&m2d, "recovery.p_e_1.50.selected_dim"), 0),
+        fmt(m(&m2d, "recovery.p_e_2.50.selected_dim"), 0),
+        m(&m2d, "recovery.p_e_1.50.max_real_error"),
+        m(&m2d, "recovery.p_e_2.50.max_real_error"),
+    ));
+
+    // 11. Testable predictions, derived from the measurements above.
+    summary.push_str("## 11. Testable predictions\n\n");
     let period = m(&baseline, "dominant_period");
     if period > 0.0 {
         summary.push_str(&format!(
@@ -491,7 +525,7 @@ pub fn run(out: &Path, seed: u64) -> Result<()> {
         0.1 * m(&sens_w, "mean_e_slope").max(0.0)
     ));
 
-    summary.push_str("## 11. Reproducibility\n\n");
+    summary.push_str("## 12. Reproducibility\n\n");
     summary.push_str(&format!(
         "Every experiment directory contains `record.json` with a SHA-256 content id, seed, crate version and metrics. `manifest.json` lists all records. Re-run with `hack-the-brain run-all --out results --seed {}`.\n",
         seed

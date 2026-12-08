@@ -2,6 +2,7 @@ pub mod bifurcation;
 pub mod compare;
 pub mod demo;
 pub mod manifold;
+pub mod model_to_data;
 pub mod perturb;
 pub mod pipeline;
 pub mod run_all;

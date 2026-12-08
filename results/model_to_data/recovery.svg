@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="344.0" y="26" text-anchor="middle" font-size="16" font-weight="600" fill='#222'>Recovered vs true max Re(lambda)</text>
+<text x="344.0" y="446.0" text-anchor="middle" font-size="13" fill='#333'>true</text>
+<text x="18" y="223.0" text-anchor="middle" font-size="13" fill='#333' transform="rotate(-90 18 223.0)">recovered</text>
+<line x1="81.1" y1="48.0" x2="81.1" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="81.1" y1="398.0" x2="81.1" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="81.1" y="416.0" text-anchor="middle" font-size="11" fill='#333'>-1</text>
+<line x1="196.4" y1="48.0" x2="196.4" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="196.4" y1="398.0" x2="196.4" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="196.4" y="416.0" text-anchor="middle" font-size="11" fill='#333'>-0.5</text>
+<line x1="311.6" y1="48.0" x2="311.6" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="311.6" y1="398.0" x2="311.6" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="311.6" y="416.0" text-anchor="middle" font-size="11" fill='#333'>0</text>
+<line x1="426.9" y1="48.0" x2="426.9" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="426.9" y1="398.0" x2="426.9" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="426.9" y="416.0" text-anchor="middle" font-size="11" fill='#333'>0.5</text>
+<line x1="542.2" y1="48.0" x2="542.2" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="542.2" y1="398.0" x2="542.2" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="542.2" y="416.0" text-anchor="middle" font-size="11" fill='#333'>1</text>
+<line x1="78.0" y1="396.0" x2="610.0" y2="396.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="396.0" x2="73.0" y2="396.0" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="400.0" text-anchor="end" font-size="11" fill='#333'>-1</text>
+<line x1="78.0" y1="320.1" x2="610.0" y2="320.1" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="320.1" x2="73.0" y2="320.1" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="324.1" text-anchor="end" font-size="11" fill='#333'>-0.5</text>
+<line x1="78.0" y1="244.3" x2="610.0" y2="244.3" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="244.3" x2="73.0" y2="244.3" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="248.3" text-anchor="end" font-size="11" fill='#333'>0</text>
+<line x1="78.0" y1="168.4" x2="610.0" y2="168.4" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="168.4" x2="73.0" y2="168.4" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="172.4" text-anchor="end" font-size="11" fill='#333'>0.5</text>
+<line x1="78.0" y1="92.6" x2="610.0" y2="92.6" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="92.6" x2="73.0" y2="92.6" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="96.6" text-anchor="end" font-size="11" fill='#333'>1</text>
+<rect x="78.0" y="48.0" width="532.0" height="350.0" fill="none" stroke='#555' stroke-width="1.2"/>
+<clipPath id="plotclip"><rect x="78.0" y="48.0" width="532.0" height="350.0"/></clipPath>
+<g clip-path="url(#plotclip)"><path d="M102.18,382.09 L585.82,63.91" fill="none" stroke="#999999" stroke-width="1.80" stroke-linejoin="round"/><circle cx="585.8" cy="370.7" r="2.2" fill="#1f77b4" fill-opacity="0.85"/><circle cx="431.1" cy="382.1" r="2.2" fill="#1f77b4" fill-opacity="0.85"/></g>
+<line x1="624.0" y1="54.0" x2="644.0" y2="54.0" stroke="#999999" stroke-width="2.4"/>
+<text x="650.0" y="58.0" font-size="11" fill='#333'>identity</text>
+<line x1="624.0" y1="72.0" x2="644.0" y2="72.0" stroke="#1f77b4" stroke-width="2.4"/>
+<text x="650.0" y="76.0" font-size="11" fill='#333'>contexts</text>
+</svg>

@@ -1,7 +1,10 @@
 //! Dynamics engine: linear / DMD and polynomial SINDy models, local stability,
 //! multi-step prediction and held-out-trial evaluation.
 
-use nalgebra::{DMatrix, DVector};
+use nalgebra::{Complex, DMatrix, DVector};
+use rand::rngs::StdRng;
+use rand::SeedableRng;
+use rand_distr::{Distribution, Normal};
 use serde::{Deserialize, Serialize};
 
 use crate::network::complex_eigenvalues;
@@ -318,6 +321,147 @@ fn matrix_from_rows(rows: &[Vec<f64>]) -> DMatrix<f64> {
     DMatrix::from_row_slice(n, m, &flat)
 }
 
+/// Departure from normality `||A A^T - A^T A||_F / ||A||_F^2`.
+///
+/// Zero for normal matrices. Large values mean that eigenvalues alone can
+/// mislead: eigenvectors are far from orthogonal and transients can grow even
+/// when every eigenvalue has negative real part.
+pub fn nonnormality(a: &DMatrix<f64>) -> f64 {
+    let denom = a.norm_squared();
+    if denom <= 1e-15 {
+        return 0.0;
+    }
+    let commutator = a * a.transpose() - a.transpose() * a;
+    commutator.norm() / denom
+}
+
+/// Matrix exponential by scaling and squaring with a truncated Taylor series.
+pub fn matrix_exp(a: &DMatrix<f64>, t: f64) -> DMatrix<f64> {
+    let d = a.nrows();
+    if d == 0 {
+        return DMatrix::zeros(0, 0);
+    }
+    let mut x = a * t;
+    let norm = x.norm();
+    let squarings = if norm > 0.5 {
+        (norm.log2().ceil() as i32).max(0)
+    } else {
+        0
+    };
+    if squarings > 0 {
+        x /= 2f64.powi(squarings);
+    }
+    let mut result = DMatrix::identity(d, d);
+    let mut term = DMatrix::identity(d, d);
+    for k in 1..=24 {
+        term = &term * &x / k as f64;
+        result += &term;
+    }
+    for _ in 0..squarings {
+        result = &result * &result;
+    }
+    result
+}
+
+fn spectral_norm(m: &DMatrix<f64>) -> f64 {
+    if m.nrows() == 0 || m.ncols() == 0 {
+        return 0.0;
+    }
+    m.clone()
+        .svd(false, false)
+        .singular_values
+        .iter()
+        .copied()
+        .fold(0.0, f64::max)
+}
+
+/// Largest transient amplification `max_t ||exp(A t)||_2`.
+pub fn transient_gain(a: &DMatrix<f64>, t_max: f64, steps: usize) -> f64 {
+    if a.nrows() == 0 || steps == 0 {
+        return 0.0;
+    }
+    (0..=steps)
+        .map(|k| {
+            let t = t_max * k as f64 / steps as f64;
+            spectral_norm(&matrix_exp(a, t))
+        })
+        .fold(0.0, f64::max)
+}
+
+/// Peak resolvent norm `max_w ||(i w I - A)^{-1}||_2`, a proxy for
+/// pseudospectral amplification.
+pub fn resolvent_peak(a: &DMatrix<f64>, w_max: f64, steps: usize) -> f64 {
+    let d = a.nrows();
+    if d == 0 || steps == 0 {
+        return 0.0;
+    }
+    let identity = DMatrix::<Complex<f64>>::identity(d, d);
+    let mut peak = 0.0f64;
+    for k in 0..=steps {
+        let w = w_max * k as f64 / steps as f64;
+        let mut m = DMatrix::<Complex<f64>>::zeros(d, d);
+        for i in 0..d {
+            for j in 0..d {
+                let diagonal = if i == j {
+                    Complex::new(0.0, w)
+                } else {
+                    Complex::new(0.0, 0.0)
+                };
+                m[(i, j)] = diagonal - Complex::new(a[(i, j)], 0.0);
+            }
+        }
+        if let Some(inv) = m.lu().solve(&identity) {
+            peak = peak.max(inv.norm());
+        }
+    }
+    peak
+}
+
+/// Orthogonal Procrustes map from the basis `qa` to the basis `qb`.
+pub fn orthogonal_procrustes(qa: &DMatrix<f64>, qb: &DMatrix<f64>) -> DMatrix<f64> {
+    let m = qb * qa.transpose();
+    let svd = m.svd(true, true);
+    match (svd.u, svd.v_t) {
+        (Some(u), Some(vt)) => u * vt,
+        _ => DMatrix::identity(qa.nrows(), qa.nrows()),
+    }
+}
+
+/// Compare two vector fields on random states after a common coordinate frame.
+/// Returns a cosine similarity mapped to `[0, 1]`.
+pub fn vector_field_similarity(
+    a: &DMatrix<f64>,
+    b: &DMatrix<f64>,
+    n_samples: usize,
+    seed: u64,
+) -> f64 {
+    let d = a.nrows().min(b.nrows()).min(a.ncols()).min(b.ncols());
+    if d == 0 || n_samples == 0 {
+        return 0.0;
+    }
+    let mut rng = StdRng::seed_from_u64(seed);
+    let normal = Normal::new(0.0, 1.0).unwrap();
+    let mut total = 0.0;
+    for _ in 0..n_samples {
+        let z = DVector::from_fn(d, |_, _| normal.sample(&mut rng));
+        let va = a.view((0, 0), (d, d)) * &z;
+        let vb = b.view((0, 0), (d, d)) * &z;
+        let na = va.norm();
+        let nb = vb.norm();
+        let denom = na * nb;
+        if denom > 1e-12 {
+            let direction = (va.dot(&vb) / denom + 1.0) * 0.5;
+            // Direction alone is scale-free; two rotations at different speeds
+            // would look identical. Include magnitude agreement.
+            let magnitude = 2.0 * na.min(nb) / (na + nb);
+            total += direction * magnitude;
+        } else {
+            total += 1.0;
+        }
+    }
+    total / n_samples as f64
+}
+
 /// Local stability of a linear model, or of a SINDy model at `at`.
 pub fn stability(model: &DynamicsModel, at: Option<&DVector<f64>>) -> StabilityReport {
     let a = match model {
@@ -536,6 +680,54 @@ mod tests {
         let s = stability(&model, None);
         assert!(!s.stable);
         assert!(s.max_real.abs() < 0.05, "max real {}", s.max_real);
+    }
+
+    #[test]
+    fn matrix_exponential_of_a_rotation_is_a_rotation() {
+        let a = DMatrix::from_row_slice(2, 2, &[0.0, -1.0, 1.0, 0.0]);
+        let e = matrix_exp(&a, std::f64::consts::FRAC_PI_2);
+        assert!((e[(0, 0)]).abs() < 1e-8);
+        assert!((e[(0, 1)] + 1.0).abs() < 1e-8);
+        assert!((e[(1, 0)] - 1.0).abs() < 1e-8);
+        assert!((e[(1, 1)]).abs() < 1e-8);
+    }
+
+    #[test]
+    fn same_spectrum_can_have_different_vector_fields() {
+        let a = DMatrix::from_row_slice(2, 2, &[-1.0, 10.0, 0.0, -2.0]);
+        let b = DMatrix::from_row_slice(2, 2, &[-1.0, 0.0, 10.0, -2.0]);
+        let sa = stability(
+            &DynamicsModel::Linear(LinearModel {
+                a: vec![vec![-1.0, 10.0], vec![0.0, -2.0]],
+                b: vec![],
+                dt: 0.01,
+            }),
+            None,
+        );
+        let sb = stability(
+            &DynamicsModel::Linear(LinearModel {
+                a: vec![vec![-1.0, 0.0], vec![10.0, -2.0]],
+                b: vec![],
+                dt: 0.01,
+            }),
+            None,
+        );
+        assert!((sa.max_real - sb.max_real).abs() < 1e-9);
+        let vf = vector_field_similarity(&a, &b, 400, 7);
+        assert!(vf < 0.9, "vector field similarity {vf}");
+        assert!(nonnormality(&a) > 0.5, "nonnormality {}", nonnormality(&a));
+        assert!(transient_gain(&a, 2.0, 80) > 2.0);
+        let normal = DMatrix::from_row_slice(2, 2, &[-1.0, 0.0, 0.0, -2.0]);
+        assert!(transient_gain(&normal, 2.0, 80) <= 1.0 + 1e-9);
+    }
+
+    #[test]
+    fn orthogonal_procrustes_recovers_a_rotation() {
+        let qa = DMatrix::identity(2, 2);
+        let qb = DMatrix::from_row_slice(2, 2, &[0.0, -1.0, 1.0, 0.0]);
+        let r = orthogonal_procrustes(&qa, &qb);
+        let err = (&r * &qa - &qb).norm();
+        assert!(err < 1e-9, "err {err}");
     }
 
     #[test]

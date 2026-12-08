@@ -46,9 +46,13 @@ Ring vs random manifolds had mean principal angle 3.15 deg (chordal distance 0.1
 
 ## 9. State-space pipeline (synthetic benchmark)
 
-The synthetic benchmark contains two contexts on the same ring manifold at different rotation speeds and one one-dimensional context. Ring-fast participation ratio 6.30, H1 lifetime 1.689 (shuffled null 0.889); ring-slow H1 lifetime 1.683 (null 0.669). Ring-fast vs ring-slow geometry similarity 0.959, dynamics similarity 0.440: **same geometry, different dynamics**. Full report: `pipeline_demo/report.md`.
+The synthetic benchmark contains two contexts on the same ring manifold at different rotation speeds and one one-dimensional context. Ring-fast participation ratio 6.30, H1 lifetime 1.689 (shuffled null 0.889); ring-slow H1 lifetime 1.683 (null 0.669). Ring-fast vs ring-slow geometry similarity 0.959, dynamics similarity 0.496: **same geometry, different dynamics**. Full report: `pipeline_demo/report.md`.
 
-## 10. Testable predictions
+## 10. Model-to-data bridge
+
+The classic Wilson-Cowan column was simulated at `P_E = 1.5` and `2.5`, observed through a Poisson readout, and analysed by the same pipeline. True latent dimension was 2 in both contexts; the selected dimension was 2 and 2; max-Re errors were 2.023 and 1.427. The recovered linear model is stable while the equilibrium Jacobian is unstable because the trajectory is a limit cycle: a linear fit around a cycle is not the equilibrium linearisation. Full report: `model_to_data/report.md`.
+
+## 11. Testable predictions
 
 1. A brief excitatory pulse to the classic column should evoke ringing at period 7.824 before the limit cycle reasserts itself. Prediction: the post-pulse power spectrum peaks near 0.128 cycles per time unit.
 2. Titrating background input through `P_E = 1.300` should change the qualitative dynamics (Hopf or saddle-node). Prediction: oscillation onset or hysteresis appears within 5% of this value.
@@ -56,6 +60,6 @@ The synthetic benchmark contains two contexts on the same ring manifold at diffe
 4. Small perturbations relax along essentially one direction (response participation ratio 1.06), consistent with a linear response dominated by the slowest mode. Prediction: the post-perturbation trajectory should remain close to a straight line in state space; curvature or multi-mode recruitment would indicate a nonlinear regime.
 5. The sensitivity slopes predict that a 10% increase in recurrent excitation raises mean E by about 0.006. Prediction: optogenetic or pharmacological scaling of `w_ee` produces a proportional shift in firing rate.
 
-## 11. Reproducibility
+## 12. Reproducibility
 
 Every experiment directory contains `record.json` with a SHA-256 content id, seed, crate version and metrics. `manifest.json` lists all records. Re-run with `hack-the-brain run-all --out results --seed 42`.
