@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="344.0" y="26" text-anchor="middle" font-size="16" font-weight="600" fill='#222'>H1 Betti curve</text>
+<text x="344.0" y="446.0" text-anchor="middle" font-size="13" fill='#333'>filtration radius</text>
+<text x="18" y="223.0" text-anchor="middle" font-size="13" fill='#333' transform="rotate(-90 18 223.0)">H1 features</text>
+<line x1="102.2" y1="48.0" x2="102.2" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="102.2" y1="398.0" x2="102.2" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="102.2" y="416.0" text-anchor="middle" font-size="11" fill='#333'>0</text>
+<line x1="220.9" y1="48.0" x2="220.9" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="220.9" y1="398.0" x2="220.9" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="220.9" y="416.0" text-anchor="middle" font-size="11" fill='#333'>2</text>
+<line x1="339.5" y1="48.0" x2="339.5" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="339.5" y1="398.0" x2="339.5" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="339.5" y="416.0" text-anchor="middle" font-size="11" fill='#333'>4</text>
+<line x1="458.2" y1="48.0" x2="458.2" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="458.2" y1="398.0" x2="458.2" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="458.2" y="416.0" text-anchor="middle" font-size="11" fill='#333'>6</text>
+<line x1="576.9" y1="48.0" x2="576.9" y2="398.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="576.9" y1="398.0" x2="576.9" y2="403.0" stroke='#555' stroke-width="1"/>
+<text x="576.9" y="416.0" text-anchor="middle" font-size="11" fill='#333'>8</text>
+<line x1="78.0" y1="382.1" x2="610.0" y2="382.1" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="382.1" x2="73.0" y2="382.1" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="386.1" text-anchor="end" font-size="11" fill='#333'>0</text>
+<line x1="78.0" y1="302.5" x2="610.0" y2="302.5" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="302.5" x2="73.0" y2="302.5" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="306.5" text-anchor="end" font-size="11" fill='#333'>0.5</text>
+<line x1="78.0" y1="223.0" x2="610.0" y2="223.0" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="223.0" x2="73.0" y2="223.0" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="227.0" text-anchor="end" font-size="11" fill='#333'>1</text>
+<line x1="78.0" y1="143.5" x2="610.0" y2="143.5" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="143.5" x2="73.0" y2="143.5" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="147.5" text-anchor="end" font-size="11" fill='#333'>1.5</text>
+<line x1="78.0" y1="63.9" x2="610.0" y2="63.9" stroke='#e8e8e8' stroke-width="1"/>
+<line x1="610.0" y1="63.9" x2="73.0" y2="63.9" stroke='#555' stroke-width="1"/>
+<text x="69.0" y="67.9" text-anchor="end" font-size="11" fill='#333'>2</text>
+<rect x="78.0" y="48.0" width="532.0" height="350.0" fill="none" stroke='#555' stroke-width="1.2"/>
+<clipPath id="plotclip"><rect x="78.0" y="48.0" width="532.0" height="350.0"/></clipPath>
+<g clip-path="url(#plotclip)"><path d="M102.18,382.09 L113.22,382.09 L124.26,382.09 L135.30,382.09 L146.34,382.09 L157.38,382.09 L168.42,382.09 L179.46,382.09 L190.50,382.09 L201.54,382.09 L212.59,382.09 L223.63,382.09 L234.67,382.09 L245.71,382.09 L256.75,382.09 L267.79,382.09 L278.83,382.09 L289.87,382.09 L300.91,382.09 L311.95,382.09 L322.99,382.09 L334.03,382.09 L345.07,382.09 L356.11,382.09 L367.15,382.09 L378.19,382.09 L389.23,382.09 L400.27,382.09 L411.31,382.09 L422.35,382.09 L433.39,382.09 L444.43,382.09 L455.47,382.09 L466.51,382.09 L477.55,382.09 L488.59,382.09 L499.63,382.09 L510.67,382.09 L521.72,382.09 L532.76,382.09 L543.80,382.09" fill="none" stroke="#1f77b4" stroke-width="1.80" stroke-linejoin="round"/><path d="M102.18,382.09 L114.27,382.09 L126.36,382.09 L138.45,382.09 L150.55,382.09 L162.64,382.09 L174.73,223.00 L186.82,223.00 L198.91,382.09 L211.00,382.09 L223.09,382.09 L235.18,223.00 L247.27,223.00 L259.36,223.00 L271.45,223.00 L283.55,223.00 L295.64,223.00 L307.73,223.00 L319.82,223.00 L331.91,223.00 L344.00,382.09 L356.09,382.09 L368.18,382.09 L380.27,382.09 L392.36,382.09 L404.45,382.09 L416.55,382.09 L428.64,382.09 L440.73,382.09 L452.82,382.09 L464.91,382.09 L477.00,382.09 L489.09,382.09 L501.18,382.09 L513.27,382.09 L525.36,382.09 L537.45,382.09 L549.55,382.09 L561.64,382.09 L573.73,382.09 L585.82,382.09" fill="none" stroke="#d62728" stroke-width="1.80" stroke-linejoin="round"/><path d="M102.18,382.09 L113.29,382.09 L124.40,382.09 L135.51,382.09 L146.62,382.09 L157.72,382.09 L168.83,382.09 L179.94,382.09 L191.05,63.91 L202.16,63.91 L213.27,63.91 L224.37,223.00 L235.48,223.00 L246.59,223.00 L257.70,223.00 L268.81,223.00 L279.92,223.00 L291.02,223.00 L302.13,382.09 L313.24,382.09 L324.35,382.09 L335.46,382.09 L346.57,382.09 L357.67,382.09 L368.78,382.09 L379.89,382.09 L391.00,382.09 L402.11,382.09 L413.22,382.09 L424.32,382.09 L435.43,382.09 L446.54,382.09 L457.65,382.09 L468.76,382.09 L479.87,382.09 L490.98,382.09 L502.08,382.09 L513.19,382.09 L524.30,382.09 L535.41,382.09 L546.52,382.09" fill="none" stroke="#2ca02c" stroke-width="1.80" stroke-linejoin="round"/></g>
+<line x1="624.0" y1="54.0" x2="644.0" y2="54.0" stroke="#1f77b4" stroke-width="2.4"/>
+<text x="650.0" y="58.0" font-size="11" fill='#333'>line</text>
+<line x1="624.0" y1="72.0" x2="644.0" y2="72.0" stroke="#d62728" stroke-width="2.4"/>
+<text x="650.0" y="76.0" font-size="11" fill='#333'>ring_fast</text>
+<line x1="624.0" y1="90.0" x2="644.0" y2="90.0" stroke="#2ca02c" stroke-width="2.4"/>
+<text x="650.0" y="94.0" font-size="11" fill='#333'>ring_slow</text>
+</svg>

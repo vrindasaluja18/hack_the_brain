@@ -142,6 +142,43 @@ enum Commands {
         #[arg(long, default_value = "results/connectivity")]
         out: PathBuf,
     },
+    /// Generate the synthetic two-ring + line benchmark.
+    Demo {
+        #[arg(long, default_value = "data/demo")]
+        out: PathBuf,
+        #[arg(long, default_value_t = 42)]
+        seed: u64,
+        #[arg(long, default_value_t = 16)]
+        neurons: usize,
+        #[arg(long, default_value_t = 10)]
+        trials: usize,
+        #[arg(long, default_value_t = 200)]
+        steps: usize,
+        #[arg(long, default_value_t = 50.0)]
+        bin_ms: f64,
+    },
+    /// Run state reconstruction, geometry, topology, dynamics and context comparison.
+    Pipeline {
+        /// Dataset in JSON or long/wide CSV format.
+        #[arg(long)]
+        input: PathBuf,
+        #[arg(long, default_value = "results/pipeline")]
+        out: PathBuf,
+        #[arg(long, default_value_t = 42)]
+        seed: u64,
+        /// Gaussian smoothing sigma in bins (0 disables).
+        #[arg(long, default_value_t = 1.5)]
+        smooth: f64,
+        #[arg(long)]
+        no_sqrt: bool,
+        #[arg(long)]
+        no_zscore: bool,
+        /// Every n-th trial is held out; 0 keeps the default (5).
+        #[arg(long, default_value_t = 0)]
+        test_every: usize,
+        #[arg(long, default_value_t = 20)]
+        horizon: usize,
+    },
     /// Run the curated reproducible experiment suite.
     RunAll {
         #[arg(long, default_value = "results")]
@@ -240,6 +277,36 @@ fn run() -> Result<()> {
             out,
         } => {
             commands::compare::run(n, seed, duration, trials, &out)?;
+        }
+        Commands::Demo {
+            out,
+            seed,
+            neurons,
+            trials,
+            steps,
+            bin_ms,
+        } => {
+            commands::demo::run(&out, seed, neurons, trials, steps, bin_ms)?;
+        }
+        Commands::Pipeline {
+            input,
+            out,
+            seed,
+            smooth,
+            no_sqrt,
+            no_zscore,
+            test_every,
+            horizon,
+        } => {
+            let opts = commands::pipeline::Options {
+                seed,
+                smooth,
+                sqrt: !no_sqrt,
+                zscore: !no_zscore,
+                test_every: if test_every == 0 { 5 } else { test_every },
+                horizon,
+            };
+            commands::pipeline::run(&input, &out, &opts)?;
         }
         Commands::RunAll { out, seed } => {
             commands::run_all::run(&out, seed)?;

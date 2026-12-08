@@ -5,3 +5,7 @@
 
 # Agent workspace memory
 /.openhands
+
+# Python
+__pycache__/
+*.pyc

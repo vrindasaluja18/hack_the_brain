@@ -77,3 +77,49 @@ fn manifold_reports_low_dimensional_structure() {
 
     let _ = std::fs::remove_dir_all(&out);
 }
+
+#[test]
+fn demo_and_pipeline_report_a_geometry_dynamics_dissociation() {
+    let dir = scratch("pipeline");
+    let _ = std::fs::remove_dir_all(&dir);
+    let status = Command::new(bin())
+        .args(["demo", "--out"])
+        .arg(&dir)
+        .args(["--neurons", "12", "--trials", "8", "--steps", "120"])
+        .status()
+        .expect("failed to run demo");
+    assert!(status.success());
+
+    let out = dir.join("report");
+    let status = Command::new(bin())
+        .args(["pipeline", "--input"])
+        .arg(dir.join("dataset.json"))
+        .args(["--out"])
+        .arg(&out)
+        .args(["--smooth", "2.0", "--horizon", "8"])
+        .status()
+        .expect("failed to run pipeline");
+    assert!(status.success());
+
+    for file in [
+        "pipeline.json",
+        "record.json",
+        "report.md",
+        "index.html",
+        "spectrum.svg",
+        "embedding.svg",
+        "betti.svg",
+        "prediction.svg",
+        "eigenvalues.svg",
+    ] {
+        assert!(out.join(file).exists(), "missing {file}");
+    }
+    let report = std::fs::read_to_string(out.join("report.md")).unwrap();
+    assert!(report.contains("ring_fast"));
+    assert!(report.contains("same geometry, different dynamics"));
+    let record = std::fs::read_to_string(out.join("record.json")).unwrap();
+    assert!(record.contains("\"name\": \"state_space_pipeline\""));
+    assert!(record.contains("ring_fast__ring_slow.geometry_similarity"));
+
+    let _ = std::fs::remove_dir_all(&dir);
+}

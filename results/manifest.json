@@ -1,5 +1,5 @@
 {
-  "generated_unix": 1796712463,
+  "generated_unix": 1796724915,
   "crate_version": "0.1.0",
   "entries": [
     {
@@ -194,6 +194,49 @@
         "ring_hier_mean_angle_deg": 12.652876606824815,
         "ring_random_chordal": 0.10003659187374855,
         "ring_random_mean_angle_deg": 3.149711361944273
+      }
+    },
+    {
+      "id": "92315b5c8c27de8ca59669cd65bc31191ef0477dbb784d78ec1f5bc04b44fabf",
+      "name": "state_space_pipeline",
+      "path": "pipeline_demo/record.json",
+      "metrics": {
+        "line.dim90": 12.0,
+        "line.h1_lifetime": 0.0,
+        "line.latent_dim": 1.0,
+        "line.max_real": -0.1739013448303015,
+        "line.multi_step_rmse": 1.1245595258153052,
+        "line.null_h1_lifetime": 0.0,
+        "line.participation_ratio": 6.274987170383179,
+        "line.r2": 0.07663890268556839,
+        "line.recon_rmse_k2": 0.6814129886034233,
+        "line__ring_fast.dynamics_similarity": 0.04800362766312332,
+        "line__ring_fast.geometry_similarity": 0.49411629345223457,
+        "line__ring_fast.mean_principal_angle": 79.01226744379225,
+        "line__ring_slow.dynamics_similarity": 0.3394423982468185,
+        "line__ring_slow.geometry_similarity": 0.5588898804022414,
+        "line__ring_slow.mean_principal_angle": 67.26884215298966,
+        "ring_fast.dim90": 11.0,
+        "ring_fast.h1_lifetime": 1.688929029434171,
+        "ring_fast.latent_dim": 2.0,
+        "ring_fast.max_real": -0.25967508782352533,
+        "ring_fast.multi_step_rmse": 0.935744846331879,
+        "ring_fast.null_h1_lifetime": 0.8890865470630983,
+        "ring_fast.participation_ratio": 6.297785962140136,
+        "ring_fast.r2": 0.8483749084634795,
+        "ring_fast.recon_rmse_k2": 0.7003042321819727,
+        "ring_fast__ring_slow.dynamics_similarity": 0.440114023823345,
+        "ring_fast__ring_slow.geometry_similarity": 0.9587766217000336,
+        "ring_fast__ring_slow.mean_principal_angle": 5.620966988468252,
+        "ring_slow.dim90": 11.0,
+        "ring_slow.h1_lifetime": 1.682543376105044,
+        "ring_slow.latent_dim": 2.0,
+        "ring_slow.max_real": -0.18375220344200577,
+        "ring_slow.multi_step_rmse": 0.8625931640846666,
+        "ring_slow.null_h1_lifetime": 0.6694820432875072,
+        "ring_slow.participation_ratio": 6.051631289438984,
+        "ring_slow.r2": 0.49152826644105185,
+        "ring_slow.recon_rmse_k2": 0.6926261809908839
       }
     }
   ]

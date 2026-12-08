@@ -1,7 +1,9 @@
 pub mod bifurcation;
 pub mod compare;
+pub mod demo;
 pub mod manifold;
 pub mod perturb;
+pub mod pipeline;
 pub mod run_all;
 pub mod sensitivity;
 pub mod simulate;

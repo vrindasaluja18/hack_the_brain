@@ -18,6 +18,52 @@ The project couples three engines:
 Everything is written in Rust and produces SVG figures, CSV trajectories, JSON
 records and a single browsable `index.html` report.
 
+## State-space pipeline
+
+The simulation engines answer what a *model* does. The state-space pipeline
+answers what a *dataset* does, and whether its geometry and dynamics tell the
+same story. It follows the six-stage architecture:
+
+1. **Observations** - trials with time, context, optional behaviour and
+   perturbation input (`Dataset`, `Trial`).
+2. **Reconstruction** - Gaussian smoothing along time, square-root variance
+   stabilisation, train-only z-scoring and a trial-level train/test split
+   (`data::prepare`).
+3. **Geometry** - PCA, participation ratio, parallel-analysis dimension
+   selection, held-out reconstruction error, circular-shift nulls, diffusion
+   maps and Isomap (`geometry.rs`).
+4. **Topology** - Vietoris-Rips H0/H1 persistence, Betti curves and
+   shuffled-coordinate nulls (`topology.rs`).
+5. **Dynamics** - ridge-regressed linear/DMD models, polynomial SINDy, local
+   eigenvalues, RK4 rollouts and held-out prediction error (`dynamics.rs`).
+6. **Context comparison** - principal angles between PCA subspaces, spectrum
+   similarity, eigenvalue matching and an explicit verdict (`context.rs`).
+
+The pipeline writes a content-addressed record, a Markdown report with a
+falsification checklist, and five figures. See
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the algorithms, the data
+contract and the limitations.
+
+```bash
+# Positive control: two ring contexts at different rotation speeds + a line.
+./target/release/hack-the-brain demo --out data/demo
+
+# Full pipeline; the report states whether geometry and dynamics dissociate.
+./target/release/hack-the-brain pipeline \
+  --input data/demo/dataset.json \
+  --out results/pipeline \
+  --smooth 1.5 --horizon 20
+
+xdg-open results/pipeline/index.html
+```
+
+On the synthetic benchmark the expected result is:
+
+```
+ring_fast vs ring_slow: geometry 0.92, dynamics 0.42 -> same geometry, different dynamics
+line vs ring_fast:      geometry 0.60, dynamics 0.05 -> different geometry, different dynamics
+```
+
 ## Model
 
 For each excitatory/inhibitory pair `i`:
@@ -42,6 +88,11 @@ cargo build --release
 
 # Open the report:
 xdg-open results/index.html
+
+# State-space pipeline on the synthetic benchmark:
+./target/release/hack-the-brain demo --out data/demo
+./target/release/hack-the-brain pipeline --input data/demo/dataset.json --out results/pipeline
+xdg-open results/pipeline/index.html
 ```
 
 The suite writes:
@@ -62,6 +113,8 @@ hack-the-brain manifold     estimate dimensionality, curvature and reconstructio
 hack-the-brain perturb      apply a controlled pulse and quantify response/recovery
 hack-the-brain sensitivity  one-at-a-time parameter sensitivity scan
 hack-the-brain compare      compare manifold geometry across connectivity templates
+hack-the-brain demo         generate the synthetic two-ring + line benchmark
+hack-the-brain pipeline     reconstruct, embed, test topology/dynamics, compare contexts
 hack-the-brain run-all      run the curated reproducible suite
 ```
 
@@ -83,6 +136,12 @@ hack-the-brain manifold --preset ring --n 12 --p-e 1.0 --trials 200 --input-ampl
 # Subthreshold versus switching perturbation
 hack-the-brain perturb --preset ring --n 6 --p-e 1.0 --amplitude 0.3
 hack-the-brain perturb --preset ring --n 6 --p-e 1.0 --amplitude 1.0
+
+# State-space pipeline on a real long-form CSV
+hack-the-brain pipeline --input data/area2_bump.csv --out results/area2_bump
+
+# Change the preprocessing and check whether the verdict survives
+hack-the-brain pipeline --input data/demo/dataset.json --out results/pipeline_2 --smooth 3.0 --test-every 3
 ```
 
 Every command accepts `--out` and writes a `record.json`; `--preset` accepts
@@ -131,11 +190,18 @@ crates/htb-core/          numerics, network model, analysis engines
   stability.rs            Jacobian spectrum and equilibrium classification
   bifurcation.rs          parameter sweeps and saddle-node/Hopf detection
   manifold.rs             PCA, participation ratio, local curvature, reconstruction
+  data.rs                 dataset contract, CSV/JSON loaders, preprocessing, demo data
+  geometry.rs             dimensionality, reconstruction, nulls, diffusion/Isomap
+  topology.rs             Vietoris-Rips H0/H1 persistence, Betti curves, nulls
+  dynamics.rs             linear/DMD and SINDy fits, eigenvalues, rollout, prediction
+  context.rs              per-context analyses and geometry/dynamics comparison
   analysis.rs             sensitivity scans, manifold sampling, connectivity reports
   experiment.rs           content-addressed records and CSV export
   svg.rs                  dependency-free SVG plotting
   stats.rs                basic statistics
 crates/htb-cli/           command-line interface and experiment orchestration
+docs/ARCHITECTURE.md      pipeline algorithms, data contract, limitations
+scripts/                  external-data converters (NLB NWB -> long CSV)
 results/                  generated report for seed 42
 ```
 
@@ -149,8 +215,10 @@ cargo fmt --check
 
 The core tests cover the sigmoid, Jacobian finite-difference agreement, RK4
 convergence, equilibrium convergence, eigenvalue classification, bifurcation
-detection, PCA/dimensionality and record hashing. The CLI tests run the real
-binary end to end and check the generated artifacts.
+detection, PCA/dimensionality, diffusion/Isomap, Vietoris-Rips persistence,
+linear/SINDy recovery, context comparison and record hashing. The CLI tests run
+the real binary end to end and check the generated artifacts, including the
+synthetic geometry/dynamics dissociation.
 
 ## License
 

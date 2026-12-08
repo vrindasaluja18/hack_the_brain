@@ -15,8 +15,12 @@
 
 pub mod analysis;
 pub mod bifurcation;
+pub mod context;
+pub mod data;
+pub mod dynamics;
 pub mod equilibrium;
 pub mod experiment;
+pub mod geometry;
 pub mod integrate;
 pub mod manifold;
 pub mod network;
@@ -25,6 +29,7 @@ pub mod stability;
 pub mod stats;
 pub mod stimulus;
 pub mod svg;
+pub mod topology;
 
 pub use analysis::{
     characterize, perturbation_response, sample_manifold, sensitivity_scan, summarize_manifold,
@@ -34,8 +39,24 @@ pub use bifurcation::{
     linspace, sweep_parameter, BifurcationDiagram, BifurcationEvent, BifurcationPoint,
     BifurcationType, Parameter,
 };
+pub use context::{
+    analyze_context, compare as compare_contexts, ContextAnalysis, ContextComparison,
+};
+pub use data::{
+    prepare, synthetic_demo, Dataset, PreparedDataset, PreparedTrial, PreprocessConfig, Split,
+    Trial,
+};
+pub use dynamics::{
+    evaluate as evaluate_dynamics, fit_linear, fit_sindy, rollout, stability as dynamics_stability,
+    DynamicsModel, DynamicsReport, LinearModel, PredictionMetrics, SindyModel,
+    StabilityReport as DynamicsStabilityReport,
+};
 pub use equilibrium::{find_equilibria, newton, Equilibrium};
 pub use experiment::{ExperimentRecord, RunManifest, CRATE_VERSION};
+pub use geometry::{
+    analyze as analyze_geometry, diffusion_map, isomap, spectrum_similarity, subspace_similarity,
+    GeometryReport,
+};
 pub use integrate::{perturb, settle, simulate, IntegratorConfig, Trajectory};
 pub use manifold::{
     compare_manifolds, local_geometry, pca, pca_from_matrix, states_to_matrix, LocalGeometry,
@@ -49,3 +70,4 @@ pub use stability::{
 };
 pub use stimulus::{Stimulus, StimulusTrain};
 pub use svg::{bar_chart, write_html_index, write_svg, Plot, Series, PALETTE};
+pub use topology::{PersistencePair, TopologyReport};

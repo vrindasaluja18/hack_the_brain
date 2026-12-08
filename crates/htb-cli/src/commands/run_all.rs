@@ -5,7 +5,9 @@ use std::path::Path;
 use anyhow::Result;
 use htb_core::{write_html_index, ExperimentRecord, RunManifest};
 
-use crate::commands::{bifurcation, compare, manifold, perturb, sensitivity, simulate, stability};
+use crate::commands::{
+    bifurcation, compare, demo, manifold, perturb, pipeline, sensitivity, simulate, stability,
+};
 use crate::common::{NetArgs, SimArgs};
 
 fn add_record(manifest: &mut RunManifest, dir: &Path, rel: &str) -> Result<BTreeMap<String, f64>> {
@@ -410,8 +412,56 @@ pub fn run(out: &Path, seed: u64) -> Result<()> {
         m(&conn, "max_participation_ratio"),
     ));
 
-    // 9. Testable predictions, derived from the measurements above.
-    summary.push_str("## 9. Testable predictions\n\n");
+    // 9. State-space pipeline on the synthetic benchmark.
+    let demo_dir = out.join("pipeline_demo");
+    demo::run(&demo_dir, seed, 16, 10, 200, 50.0)?;
+    let pipe_opts = pipeline::Options {
+        seed,
+        smooth: 1.5,
+        sqrt: true,
+        zscore: true,
+        test_every: 5,
+        horizon: 20,
+    };
+    pipeline::run(&demo_dir.join("dataset.json"), &demo_dir, &pipe_opts)?;
+    let _ = fs::remove_file(demo_dir.join("dataset.csv"));
+    let pipe = add_record(&mut manifest, &demo_dir, "pipeline_demo")?;
+    let pipeline_json: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(demo_dir.join("pipeline.json"))?)?;
+    let ring_verdict = pipeline_json["comparisons"]
+        .as_array()
+        .and_then(|items| {
+            items.iter().find(|c| {
+                c["a"].as_str() == Some("ring_fast") && c["b"].as_str() == Some("ring_slow")
+            })
+        })
+        .and_then(|c| c["verdict"].as_str())
+        .unwrap_or("n/a");
+    sections.push((
+        "9. State-space pipeline (synthetic benchmark)".into(),
+        vec![
+            "pipeline_demo/embedding.svg".into(),
+            "pipeline_demo/spectrum.svg".into(),
+            "pipeline_demo/betti.svg".into(),
+            "pipeline_demo/prediction.svg".into(),
+            "pipeline_demo/eigenvalues.svg".into(),
+        ],
+    ));
+    summary.push_str("## 9. State-space pipeline (synthetic benchmark)\n\n");
+    summary.push_str(&format!(
+        "The synthetic benchmark contains two contexts on the same ring manifold at different rotation speeds and one one-dimensional context. Ring-fast participation ratio {:.2}, H1 lifetime {:.3} (shuffled null {:.3}); ring-slow H1 lifetime {:.3} (null {:.3}). Ring-fast vs ring-slow geometry similarity {:.3}, dynamics similarity {:.3}: **{}**. Full report: `pipeline_demo/report.md`.\n\n",
+        m(&pipe, "ring_fast.participation_ratio"),
+        m(&pipe, "ring_fast.h1_lifetime"),
+        m(&pipe, "ring_fast.null_h1_lifetime"),
+        m(&pipe, "ring_slow.h1_lifetime"),
+        m(&pipe, "ring_slow.null_h1_lifetime"),
+        m(&pipe, "ring_fast__ring_slow.geometry_similarity"),
+        m(&pipe, "ring_fast__ring_slow.dynamics_similarity"),
+        ring_verdict,
+    ));
+
+    // 10. Testable predictions, derived from the measurements above.
+    summary.push_str("## 10. Testable predictions\n\n");
     let period = m(&baseline, "dominant_period");
     if period > 0.0 {
         summary.push_str(&format!(
@@ -441,7 +491,7 @@ pub fn run(out: &Path, seed: u64) -> Result<()> {
         0.1 * m(&sens_w, "mean_e_slope").max(0.0)
     ));
 
-    summary.push_str("## 10. Reproducibility\n\n");
+    summary.push_str("## 11. Reproducibility\n\n");
     summary.push_str(&format!(
         "Every experiment directory contains `record.json` with a SHA-256 content id, seed, crate version and metrics. `manifest.json` lists all records. Re-run with `hack-the-brain run-all --out results --seed {}`.\n",
         seed
